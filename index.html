@@ -226,10 +226,13 @@
   <div id="gateView" class="gate-box">
     <div class="logo" style="margin: 0 auto 14px;">ش</div>
     <h2 style="margin: 0 0 8px; color: var(--gold);">بوابة منصة الشعافيل</h2>
-    <p class="sub">سجّل دخولك لإدارة أو استعراض شجرة الشعافيل</p>
+    <p class="sub">المدير يدخل بالرمز السري، والزائر يدخل كمشاهد فقط</p>
+
     <input id="loginName" type="text" placeholder="الاسم الكامل" />
-    <input id="loginPhone" type="tel" placeholder="رقم الجوال (مثال: 0538558125)" />
+    <input id="loginPhone" type="tel" placeholder="رقم الجوال (للمدير: 0538558125)" />
+    <input id="loginPin" type="password" inputmode="numeric" placeholder="الرمز السري للمدير (اختياري للزائر)" />
     <button class="btn-gold" style="width: 100%; margin-top: 6px;" onclick="handleLogin()">دخول المنصة</button>
+
     <hr style="border-color: var(--border); margin: 18px 0;" />
     <p class="sub" style="margin-top: 0;">لست مسجلاً؟ أرسل طلب انضمام:</p>
     <input id="reqName" type="text" placeholder="اسمك الكامل" />
@@ -248,7 +251,7 @@
         </div>
       </div>
       <div class="actions">
-        <button class="btn-dark" onclick="exportJSON()">تصدير نسخة JSON</button>
+        <button id="exportBtn" class="btn-dark" onclick="exportJSON()">تصدير نسخة JSON</button>
         <button class="btn-danger" onclick="logout()">خروج</button>
       </div>
     </div>
@@ -257,7 +260,7 @@
       <button class="tab btn-dark active" data-tab="tree" onclick="switchTab('tree')">شجرة الشعافيل</button>
       <button class="tab btn-dark" data-tab="history" onclick="switchTab('history')">تاريخ الشعافيل</button>
       <button class="tab btn-dark" data-tab="maker" onclick="switchTab('maker')">كلمة الصانع</button>
-      <button class="tab btn-dark" data-tab="requests" onclick="switchTab('requests')">طلبات الدخول</button>
+      <button id="requestsTabBtn" class="tab btn-dark" data-tab="requests" onclick="switchTab('requests')">طلبات الدخول</button>
     </div>
 
     <div id="tab-tree" class="panel">
@@ -268,8 +271,8 @@
           <option value="آل محمد">آل محمد</option>
           <option value="آل عامر">آل عامر</option>
         </select>
-        <button class="btn-gold" onclick="addBranch()">+ إضافة فرع جديد</button>
-        <button class="btn-gold" onclick="addRoot()">+ إضافة جد / جذر</button>
+        <button id="addBranchBtn" class="btn-gold" onclick="addBranch()">+ إضافة فرع جديد</button>
+        <button id="addRootBtn" class="btn-gold" onclick="addRoot()">+ إضافة جد / جذر</button>
       </div>
       <div id="treeContainer"></div>
     </div>
@@ -298,7 +301,8 @@
 
   <script>
     const ADMIN_PHONE = "0538558125";
-    const STORAGE_KEY = "shafaeel_platform_v1";
+    const ADMIN_PIN = "252";
+    const STORAGE_KEY = "shafaeel_platform_v2";
 
     const defaultData = {
       session: null,
@@ -314,6 +318,10 @@
 
     let state = loadState();
 
+    function isAdmin() {
+      return Boolean(state.session && state.session.isAdmin === true);
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -328,14 +336,38 @@
     }
 
     function handleLogin() {
-      const name = document.getElementById("loginName").value.trim() || "عزام عبدالجبار القحطاني";
+      const name = document.getElementById("loginName").value.trim();
       const phone = document.getElementById("loginPhone").value.trim();
-      if (!phone) {
-        document.getElementById("gateMsg").textContent = "أدخل رقم الجوال للمتابعة.";
+      const pin = document.getElementById("loginPin").value.trim();
+      const msgEl = document.getElementById("gateMsg");
+
+      if (!name) {
+        msgEl.textContent = "اكتب الاسم الكامل للمتابعة.";
         return;
       }
-      const role = phone === ADMIN_PHONE ? "المنشئ والمدير" : "عضو من الشعافيل";
-      state.session = { name, phone, role };
+
+      if (phone === ADMIN_PHONE || pin !== "") {
+        if (phone !== ADMIN_PHONE || pin !== ADMIN_PIN) {
+          msgEl.textContent = "بيانات المدير أو الرمز السري غير صحيحة.";
+          return;
+        }
+        state.session = {
+          name: name || "عزام عبدالجبار القحطاني",
+          phone: ADMIN_PHONE,
+          role: "المنشئ والمدير",
+          isAdmin: true
+        };
+      } else {
+        state.session = {
+          name,
+          phone: phone || "بدون رقم",
+          role: "مشاهد (صلاحيات محدودة)",
+          isAdmin: false
+        };
+      }
+
+      document.getElementById("loginPin").value = "";
+      msgEl.textContent = "";
       saveState();
       syncView();
     }
@@ -364,15 +396,28 @@
       const loggedIn = Boolean(state.session);
       document.getElementById("gateView").classList.toggle("hidden", loggedIn);
       document.getElementById("appView").classList.toggle("hidden", !loggedIn);
+
       if (loggedIn) {
+        const admin = isAdmin();
         document.getElementById("sessionInfo").textContent =
           `${state.session.name} (${state.session.phone}) — ${state.session.role}`;
+
+        document.getElementById("exportBtn").classList.toggle("hidden", !admin);
+        document.getElementById("addBranchBtn").classList.toggle("hidden", !admin);
+        document.getElementById("addRootBtn").classList.toggle("hidden", !admin);
+        document.getElementById("requestsTabBtn").classList.toggle("hidden", !admin);
+
+        if (!admin && !document.getElementById("tab-requests").classList.contains("hidden")) {
+          switchTab("tree");
+        }
+
         renderTree();
-        renderRequests();
+        if (admin) renderRequests();
       }
     }
 
     function switchTab(tab) {
+      if (tab === "requests" && !isAdmin()) return;
       document.querySelectorAll(".tab").forEach(el => el.classList.toggle("active", el.dataset.tab === tab));
       ["tree", "history", "maker", "requests"].forEach(name => {
         document.getElementById("tab-" + name).classList.toggle("hidden", name !== tab);
@@ -380,6 +425,7 @@
     }
 
     function addBranch() {
+      if (!isAdmin()) return;
       const branchName = prompt("اكتب اسم الفرع الجديد في الشعافيل:");
       if (!branchName) return;
       const select = document.getElementById("branchFilter");
@@ -394,6 +440,7 @@
     }
 
     function addRoot() {
+      if (!isAdmin()) return;
       const name = prompt("اسم الجد / الجذر:");
       if (!name) return;
       const branch = document.getElementById("branchFilter").value;
@@ -410,6 +457,7 @@
     }
 
     function addChild(parentId) {
+      if (!isAdmin()) return;
       const name = prompt("اسم الابن / الذرية:");
       if (!name) return;
       const parent = state.members.find(m => m.id === parentId);
@@ -426,6 +474,7 @@
     }
 
     function editMember(id) {
+      if (!isAdmin()) return;
       const member = state.members.find(m => m.id === id);
       if (!member) return;
       const name = prompt("تعديل الاسم:", member.name);
@@ -436,6 +485,7 @@
     }
 
     function deleteMember(id) {
+      if (!isAdmin()) return;
       if (!confirm("هل أنت متأكد من حذف هذا الاسم من شجرة الشعافيل؟")) return;
       state.members = state.members.filter(m => m.id !== id && m.parentId !== id);
       saveState();
@@ -446,6 +496,7 @@
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const branch = document.getElementById("branchFilter").value;
       const container = document.getElementById("treeContainer");
+      const admin = isAdmin();
 
       const list = state.members.filter(m => {
         const matchText = !q || m.name.toLowerCase().includes(q) || (m.branch || "").toLowerCase().includes(q);
@@ -466,16 +517,19 @@
             <span class="badge">${m.gender || "ذكر"}</span>
             ${m.note ? `<span class="sub">${m.note}</span>` : ""}
           </div>
-          <div class="actions">
-            <button class="btn-gold" onclick="addChild(${m.id})">+ إضافة ذرية</button>
-            <button class="btn-dark" onclick="editMember(${m.id})">تعديل</button>
-            <button class="btn-danger" onclick="deleteMember(${m.id})">حذف</button>
-          </div>
+          ${admin ? `
+            <div class="actions">
+              <button class="btn-gold" onclick="addChild(${m.id})">+ إضافة ذرية</button>
+              <button class="btn-dark" onclick="editMember(${m.id})">تعديل</button>
+              <button class="btn-danger" onclick="deleteMember(${m.id})">حذف</button>
+            </div>
+          ` : ""}
         </div>
       `).join("");
     }
 
     function renderRequests() {
+      if (!isAdmin()) return;
       const container = document.getElementById("requestsContainer");
       if (!state.requests.length) {
         container.innerHTML = `<p class="sub">لا توجد طلبات دخول حالياً.</p>`;
@@ -497,6 +551,7 @@
     }
 
     function updateRequest(id, status) {
+      if (!isAdmin()) return;
       const req = state.requests.find(r => r.id === id);
       if (!req) return;
       req.status = status;
@@ -505,6 +560,7 @@
     }
 
     function exportJSON() {
+      if (!isAdmin()) return;
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
