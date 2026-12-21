@@ -61,7 +61,7 @@
     .brand h1 { margin: 0; font-size: 22px; color: var(--gold); }
     .brand p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
 
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
     button, input, select, textarea {
       border-radius: 10px;
@@ -71,7 +71,7 @@
 
     button {
       cursor: pointer;
-      padding: 9px 15px;
+      padding: 8px 14px;
       font-weight: 700;
       transition: 0.18s ease;
     }
@@ -92,7 +92,7 @@
       padding: 20px;
     }
 
-    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
     .toolbar input, .toolbar select {
       background: var(--bg-dark);
       color: var(--text);
@@ -101,13 +101,37 @@
       min-width: 190px;
     }
 
+    .section-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill.active { background: var(--gold); color: #091d14; }
+
+    .tree-branch {
+      margin-top: 8px;
+    }
+
+    .tree-children {
+      margin-right: 26px;
+      padding-right: 14px;
+      border-right: 2px dashed rgba(224, 180, 59, 0.35);
+    }
+
     .node-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-right: 5px solid var(--gold);
       border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 10px;
+      padding: 12px 15px;
+      margin-bottom: 8px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -115,7 +139,29 @@
       gap: 12px;
     }
 
-    .node-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .node-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toggle-arrow {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--bg-dark);
+      color: var(--gold);
+      font-size: 13px;
+    }
+
+    .toggle-spacer {
+      width: 30px;
+      display: inline-block;
+    }
 
     .member-name-btn {
       background: none;
@@ -335,6 +381,19 @@
         <button id="addBranchBtn" class="btn-gold" onclick="addBranch()">+ إضافة فرع جديد</button>
         <button id="addRootBtn" class="btn-gold" onclick="addRoot()">+ إضافة جد / جذر</button>
       </div>
+
+      <div class="section-bar">
+        <div class="section-pills">
+          <button class="pill btn-dark active" data-section="ALL" onclick="setSection('ALL')">الكل</button>
+          <button class="pill btn-dark" data-section="ذكر" onclick="setSection('ذكر')">قسم الرجال</button>
+          <button class="pill btn-dark" data-section="أنثى" onclick="setSection('أنثى')">قسم النساء</button>
+        </div>
+        <div class="actions">
+          <button class="btn-dark" onclick="setAllExpanded(true)">فتح الكل</button>
+          <button class="btn-dark" onclick="setAllExpanded(false)">طي الكل</button>
+        </div>
+      </div>
+
       <div id="treeContainer"></div>
     </div>
 
@@ -386,6 +445,10 @@
             <div id="modalNickname" class="info-value">—</div>
           </div>
           <div class="info-box">
+            <div class="info-label">القسم</div>
+            <div id="modalGender" class="info-value">—</div>
+          </div>
+          <div class="info-box">
             <div class="info-label">الفرع</div>
             <div id="modalBranch" class="info-value">—</div>
           </div>
@@ -393,7 +456,7 @@
             <div class="info-label">الحالة</div>
             <div id="modalStatus" class="info-value">—</div>
           </div>
-          <div class="info-box">
+          <div class="info-box" style="grid-column: span 2;">
             <div class="info-label">سنة الميلاد</div>
             <div id="modalBirthYear" class="info-value">غير مسجلة</div>
           </div>
@@ -415,6 +478,12 @@
 
         <label>اللقب</label>
         <input id="editNickname" type="text" placeholder="مثال: أبو فهد، حكيم اللابة" />
+
+        <label>القسم</label>
+        <select id="editGender">
+          <option value="ذكر">قسم الرجال</option>
+          <option value="أنثى">قسم النساء</option>
+        </select>
 
         <label>الفرع</label>
         <input id="editBranch" type="text" placeholder="مثال: آل محمد" />
@@ -442,36 +511,23 @@
   <script>
     const ADMIN_PHONE = atob("MDUzODU1ODEyNQ==");
     const ADMIN_PIN = "252";
-    const STORAGE_KEY = "shafaeel_platform_v5";
+    const STORAGE_KEY = "shafaeel_platform_v6";
 
     const defaultData = {
       session: null,
+      expandedIds: [1],
       members: [
-        {
-          id: 1, parentId: null, name: "شعفول (الجد الجامع)", nickname: "مؤسس اللابة",
-          branch: "آل عامر", status: "رحمه الله", birthYear: "",
-          bio: "الجذر التأسيسي لشجرة الشعافيل."
-        },
-        {
-          id: 2, parentId: 1, name: "محمد الشعفولي", nickname: "أبو عامر",
-          branch: "آل محمد", status: "رحمه الله", birthYear: "", bio: ""
-        },
-        {
-          id: 3, parentId: 2, name: "عامر بن محمد الشعفولي", nickname: "",
-          branch: "آل محمد", status: "حي", birthYear: "", bio: ""
-        },
-        {
-          id: 4, parentId: 2, name: "ناصر بن محمد الشعفولي", nickname: "",
-          branch: "آل محمد", status: "حي", birthYear: "", bio: ""
-        },
-        {
-          id: 5, parentId: 2, name: "عبدالعزيز بن محمد الشعفولي", nickname: "",
-          branch: "آل محمد", status: "حي", birthYear: "", bio: ""
-        }
+        { id: 1, parentId: null, name: "شعفول (الجد الجامع)", nickname: "مؤسس اللابة", gender: "ذكر", branch: "آل عامر", status: "رحمه الله", birthYear: "", bio: "الجذر التأسيسي لشجرة الشعافيل." },
+        { id: 2, parentId: 1, name: "محمد الشعفولي", nickname: "أبو عامر", gender: "ذكر", branch: "آل محمد", status: "رحمه الله", birthYear: "", bio: "" },
+        { id: 3, parentId: 2, name: "عامر بن محمد الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", bio: "" },
+        { id: 4, parentId: 3, name: "فهد بن عامر الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", bio: "" },
+        { id: 5, parentId: 2, name: "ناصر بن محمد الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", bio: "" },
+        { id: 6, parentId: 2, name: "نورة بنت محمد الشعفولي", nickname: "", gender: "أنثى", branch: "آل محمد", status: "حي", birthYear: "", bio: "" }
       ]
     };
 
     let state = loadState();
+    let currentSection = "ALL";
     let activeModalMemberId = null;
     let welcomeTimer = null;
 
@@ -497,10 +553,7 @@
       document.getElementById("gateView").classList.add("hidden");
       document.getElementById("appView").classList.add("hidden");
       document.getElementById("welcomeView").classList.remove("hidden");
-
-      welcomeTimer = setTimeout(() => {
-        finishWelcome();
-      }, 2400);
+      welcomeTimer = setTimeout(finishWelcome, 2400);
     }
 
     function finishWelcome() {
@@ -568,6 +621,44 @@
       });
     }
 
+    function setSection(section) {
+      currentSection = section;
+      document.querySelectorAll(".pill").forEach(el => el.classList.toggle("active", el.dataset.section === section));
+      renderTree();
+    }
+
+    function toggleExpand(id) {
+      const idx = state.expandedIds.indexOf(id);
+      if (idx >= 0) state.expandedIds.splice(idx, 1);
+      else state.expandedIds.push(id);
+      saveState();
+      renderTree();
+    }
+
+    function setAllExpanded(expand) {
+      state.expandedIds = expand ? state.members.map(m => m.id) : [];
+      saveState();
+      renderTree();
+    }
+
+    function moveUp(id) {
+      if (!isAdmin()) return;
+      const member = state.members.find(m => m.id === id);
+      if (!member) return;
+
+      const siblings = state.members.filter(m => m.parentId === member.parentId);
+      const pos = siblings.findIndex(m => m.id === id);
+      if (pos <= 0) return;
+
+      const prevSibling = siblings[pos - 1];
+      const idxA = state.members.findIndex(m => m.id === member.id);
+      const idxB = state.members.findIndex(m => m.id === prevSibling.id);
+      [state.members[idxA], state.members[idxB]] = [state.members[idxB], state.members[idxA]];
+
+      saveState();
+      renderTree();
+    }
+
     function openMemberModal(id) {
       const m = state.members.find(item => item.id === id);
       if (!m) return;
@@ -576,6 +667,7 @@
       document.getElementById("modalName").textContent = m.name;
       document.getElementById("modalTitleBadge").textContent = m.nickname ? `اللقب: ${m.nickname}` : "بطاقة تعريف فرد";
       document.getElementById("modalNickname").textContent = m.nickname || "—";
+      document.getElementById("modalGender").textContent = m.gender === "أنثى" ? "قسم النساء" : "قسم الرجال";
       document.getElementById("modalBranch").textContent = m.branch || "الشعافيل";
 
       const statusEl = document.getElementById("modalStatus");
@@ -601,6 +693,7 @@
         if (!m) return;
         document.getElementById("editName").value = m.name || "";
         document.getElementById("editNickname").value = m.nickname || "";
+        document.getElementById("editGender").value = m.gender || "ذكر";
         document.getElementById("editBranch").value = m.branch || "الشعافيل";
         document.getElementById("editStatus").value = m.status || "حي";
         document.getElementById("editBirthYear").value = m.birthYear || "";
@@ -616,6 +709,7 @@
 
       m.name = document.getElementById("editName").value.trim() || m.name;
       m.nickname = document.getElementById("editNickname").value.trim();
+      m.gender = document.getElementById("editGender").value;
       m.branch = document.getElementById("editBranch").value.trim() || "الشعافيل";
       m.status = document.getElementById("editStatus").value;
       m.birthYear = document.getElementById("editBirthYear").value.trim();
@@ -654,81 +748,131 @@
       if (!isAdmin()) return;
       const name = prompt("اسم الجد / الجذر:");
       if (!name) return;
+      const gender = currentSection === "أنثى" ? "أنثى" : "ذكر";
       const branch = document.getElementById("branchFilter").value;
+      const id = Date.now();
       state.members.push({
-        id: Date.now(), parentId: null, name: name.trim(),
-        nickname: "", branch: branch === "ALL" ? "الشعافيل" : branch,
+        id, parentId: null, name: name.trim(),
+        nickname: "", gender, branch: branch === "ALL" ? "الشعافيل" : branch,
         status: "حي", birthYear: "", bio: ""
       });
+      state.expandedIds.push(id);
       saveState();
       renderTree();
     }
 
     function addChild(parentId) {
       if (!isAdmin()) return;
-      const name = prompt("اسم الابن / الذرية:");
+      const name = prompt("اسم الابن / البنت (الذرية):");
       if (!name) return;
+      const genderInput = prompt("اكتب (ذكر) أو (أنثى):", currentSection === "أنثى" ? "أنثى" : "ذكر");
+      const gender = genderInput && genderInput.includes("أنث") ? "أنثى" : "ذكر";
       const parent = state.members.find(m => m.id === parentId);
       state.members.push({
         id: Date.now(), parentId, name: name.trim(),
-        nickname: "", branch: parent ? parent.branch : "الشعافيل",
+        nickname: "", gender, branch: parent ? parent.branch : "الشعافيل",
         status: "حي", birthYear: "", bio: ""
       });
+      if (!state.expandedIds.includes(parentId)) state.expandedIds.push(parentId);
       saveState();
       renderTree();
     }
 
     function deleteMember(id) {
       if (!isAdmin()) return;
-      if (!confirm("هل أنت متأكد من حذف هذا الاسم من شجرة الشعافيل؟")) return;
-      state.members = state.members.filter(m => m.id !== id && m.parentId !== id);
-      if (activeModalMemberId === id) closeMemberModal();
+      if (!confirm("هل أنت متأكد من حذف هذا الاسم وذريته من شجرة الشعافيل؟")) return;
+      const toRemove = new Set([id]);
+      let added = true;
+      while (added) {
+        added = false;
+        state.members.forEach(m => {
+          if (toRemove.has(m.parentId) && !toRemove.has(m.id)) {
+            toRemove.add(m.id);
+            added = true;
+          }
+        });
+      }
+      state.members = state.members.filter(m => !toRemove.has(m.id));
+      if (toRemove.has(activeModalMemberId)) closeMemberModal();
       saveState();
       renderTree();
+    }
+
+    function matchesFilters(member, q, branch) {
+      const matchText = !q
+        || member.name.toLowerCase().includes(q)
+        || (member.nickname || "").toLowerCase().includes(q)
+        || (member.branch || "").toLowerCase().includes(q);
+      const matchBranch = branch === "ALL" || member.branch === branch;
+      const matchSection = currentSection === "ALL" || member.gender === currentSection;
+      return matchText && matchBranch && matchSection;
+    }
+
+    function hasMatchingDescendant(memberId, q, branch) {
+      const children = state.members.filter(m => m.parentId === memberId);
+      return children.some(c => matchesFilters(c, q, branch) || hasMatchingDescendant(c.id, q, branch));
+    }
+
+    function renderNode(member, q, branch) {
+      const children = state.members.filter(m => m.parentId === member.id);
+      const visibleChildren = children.filter(c => matchesFilters(c, q, branch) || hasMatchingDescendant(c.id, q, branch));
+      const hasChildren = visibleChildren.length > 0;
+      const isExpanded = Boolean(q) || state.expandedIds.includes(member.id);
+
+      const siblings = state.members.filter(m => m.parentId === member.parentId);
+      const canMoveUp = isAdmin() && siblings.findIndex(m => m.id === member.id) > 0;
+
+      const status = member.status || "حي";
+      const statusClass = status === "رحمه الله" ? "status-deceased" : "status-alive";
+      const sectionLabel = member.gender === "أنثى" ? "نساء" : "رجال";
+
+      const childrenHtml = hasChildren && isExpanded
+        ? `<div class="tree-children">${visibleChildren.map(c => renderNode(c, q, branch)).join("")}</div>`
+        : "";
+
+      return `
+        <div class="tree-branch">
+          <div class="node-card">
+            <div class="node-left">
+              ${hasChildren
+                ? `<button class="toggle-arrow" title="${isExpanded ? "طي الذرية" : "فتح الذرية"}" onclick="toggleExpand(${member.id})">${isExpanded ? "▾" : "◂"}</button>`
+                : `<span class="toggle-spacer"></span>`
+              }
+              <button class="member-name-btn" onclick="openMemberModal(${member.id})">${member.name}</button>
+              <span class="badge">${sectionLabel}</span>
+              ${member.nickname ? `<span class="badge">${member.nickname}</span>` : ""}
+              <span class="badge">${member.branch || "الشعافيل"}</span>
+              <span class="badge ${statusClass}">${status}</span>
+              ${member.birthYear ? `<span class="sub">مواليد: ${member.birthYear}</span>` : ""}
+            </div>
+            ${isAdmin() ? `
+              <div class="actions">
+                ${canMoveUp ? `<button class="btn-dark" title="رفع للأعلى" onclick="moveUp(${member.id})">↑ رفع</button>` : ""}
+                <button class="btn-gold" onclick="addChild(${member.id})">+ إضافة ذرية</button>
+                <button class="btn-dark" onclick="openMemberModal(${member.id})">بطاقة / تعديل</button>
+                <button class="btn-danger" onclick="deleteMember(${member.id})">حذف</button>
+              </div>
+            ` : ""}
+          </div>
+          ${childrenHtml}
+        </div>
+      `;
     }
 
     function renderTree() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const branch = document.getElementById("branchFilter").value;
       const container = document.getElementById("treeContainer");
-      const admin = isAdmin();
 
-      const list = state.members.filter(m => {
-        const matchText = !q
-          || m.name.toLowerCase().includes(q)
-          || (m.nickname || "").toLowerCase().includes(q)
-          || (m.branch || "").toLowerCase().includes(q);
-        const matchBranch = branch === "ALL" || m.branch === branch || m.parentId === null;
-        return matchText && matchBranch;
-      });
+      const roots = state.members.filter(m => m.parentId === null);
+      const visibleRoots = roots.filter(r => matchesFilters(r, q, branch) || hasMatchingDescendant(r.id, q, branch));
 
-      if (!list.length) {
+      if (!visibleRoots.length) {
         container.innerHTML = `<p class="sub">لا توجد نتائج مطابقة في شجرة الشعافيل.</p>`;
         return;
       }
 
-      container.innerHTML = list.map(m => {
-        const status = m.status || "حي";
-        const statusClass = status === "رحمه الله" ? "status-deceased" : "status-alive";
-        return `
-          <div class="node-card" style="margin-right: ${m.parentId ? 24 : 0}px;">
-            <div class="node-meta">
-              <button class="member-name-btn" onclick="openMemberModal(${m.id})">${m.name}</button>
-              ${m.nickname ? `<span class="badge">${m.nickname}</span>` : ""}
-              <span class="badge">${m.branch || "الشعافيل"}</span>
-              <span class="badge ${statusClass}">${status}</span>
-              ${m.birthYear ? `<span class="sub">مواليد: ${m.birthYear}</span>` : ""}
-            </div>
-            ${admin ? `
-              <div class="actions">
-                <button class="btn-gold" onclick="addChild(${m.id})">+ إضافة ذرية</button>
-                <button class="btn-dark" onclick="openMemberModal(${m.id})">بطاقة / تعديل</button>
-                <button class="btn-danger" onclick="deleteMember(${m.id})">حذف</button>
-              </div>
-            ` : ""}
-          </div>
-        `;
-      }).join("");
+      container.innerHTML = visibleRoots.map(r => renderNode(r, q, branch)).join("");
     }
 
     function exportJSON() {
