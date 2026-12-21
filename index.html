@@ -28,10 +28,7 @@
       padding: 20px;
     }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1120px; margin: 0 auto; }
 
     .header-card {
       background: linear-gradient(135deg, #0d2b1e, #153e2b);
@@ -46,11 +43,7 @@
       box-shadow: 0 12px 30px rgba(0,0,0,0.35);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .brand { display: flex; align-items: center; gap: 14px; }
 
     .logo {
       width: 56px;
@@ -65,23 +58,10 @@
       box-shadow: 0 0 0 4px rgba(224,180,59,0.22);
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 22px;
-      color: var(--gold);
-    }
+    .brand h1 { margin: 0; font-size: 22px; color: var(--gold); }
+    .brand p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
 
-    .brand p {
-      margin: 4px 0 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
     button, input, select, textarea {
       border-radius: 10px;
@@ -96,42 +76,14 @@
       transition: 0.18s ease;
     }
 
-    .btn-gold {
-      background: var(--gold);
-      color: #091d14;
-      border-color: var(--gold);
-    }
-
+    .btn-gold { background: var(--gold); color: #091d14; border-color: var(--gold); }
     .btn-gold:hover { filter: brightness(1.07); }
+    .btn-dark { background: var(--bg-panel); color: var(--gold); }
+    .btn-danger { background: var(--danger); color: #fff; border-color: transparent; }
+    .btn-ok { background: var(--ok); color: #fff; border-color: transparent; }
 
-    .btn-dark {
-      background: var(--bg-panel);
-      color: var(--gold);
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-      border-color: transparent;
-    }
-
-    .btn-ok {
-      background: var(--ok);
-      color: #fff;
-      border-color: transparent;
-    }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 18px 0;
-    }
-
-    .tab.active {
-      background: var(--gold);
-      color: #091d14;
-    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+    .tab.active { background: var(--gold); color: #091d14; }
 
     .panel {
       background: var(--bg-panel);
@@ -140,13 +92,7 @@
       padding: 20px;
     }
 
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
     .toolbar input, .toolbar select {
       background: var(--bg-dark);
       color: var(--text);
@@ -169,12 +115,20 @@
       gap: 12px;
     }
 
-    .node-meta {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
+    .node-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+    .member-name-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 800;
+      text-decoration: underline;
+      text-decoration-color: rgba(224,180,59,0.5);
+      text-underline-offset: 4px;
     }
+    .member-name-btn:hover { color: var(--gold); }
 
     .badge {
       background: var(--gold-soft);
@@ -186,10 +140,13 @@
       font-weight: 700;
     }
 
+    .status-alive { background: rgba(35, 122, 87, 0.25); color: #8ce0b8; border-color: rgba(140, 224, 184, 0.35); }
+    .status-deceased { background: rgba(185, 56, 45, 0.22); color: #f3b5af; border-color: rgba(243, 181, 175, 0.35); }
+
     .sub { color: var(--muted); font-size: 13px; }
 
     .gate-box {
-      max-width: 460px;
+      max-width: 450px;
       margin: 60px auto;
       background: var(--bg-panel);
       border: 1px solid var(--border);
@@ -206,17 +163,117 @@
       color: var(--text);
     }
 
-    .request-card {
+    .welcome-screen {
+      max-width: 640px;
+      margin: 90px auto;
+      background: linear-gradient(145deg, #0e2e20, #16442f);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    }
+
+    .welcome-text {
+      color: var(--gold);
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.8;
+      margin: 14px 0 22px;
+    }
+
+    .verse-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--gold);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 14px 0;
+      line-height: 2;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .signature {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      z-index: 999;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .info-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
+      padding: 10px 12px;
+    }
+
+    .info-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .info-value { font-size: 14px; font-weight: 700; color: var(--text); }
+
+    .bio-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .edit-form label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 8px 0 4px;
+    }
+
+    .edit-form input, .edit-form select, .edit-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--bg-dark);
+      color: var(--text);
     }
 
     .hidden { display: none; }
@@ -226,19 +283,24 @@
   <div id="gateView" class="gate-box">
     <div class="logo" style="margin: 0 auto 14px;">ش</div>
     <h2 style="margin: 0 0 8px; color: var(--gold);">بوابة منصة الشعافيل</h2>
-    <p class="sub">المدير يدخل بالرمز السري، والزائر يدخل كمشاهد فقط</p>
+    <p class="sub">دخول الزائر مباشر للمشاهدة، ودخول المدير بالرمز السري</p>
 
-    <input id="loginName" type="text" placeholder="الاسم الكامل" />
-    <input id="loginPhone" type="tel" placeholder="رقم الجوال (للمدير: 0538558125)" />
-    <input id="loginPin" type="password" inputmode="numeric" placeholder="الرمز السري للمدير (اختياري للزائر)" />
-    <button class="btn-gold" style="width: 100%; margin-top: 6px;" onclick="handleLogin()">دخول المنصة</button>
+    <button class="btn-gold" style="width: 100%; margin: 12px 0 18px;" onclick="enterAsVisitor()">دخول كزائر (مشاهدة فقط)</button>
 
-    <hr style="border-color: var(--border); margin: 18px 0;" />
-    <p class="sub" style="margin-top: 0;">لست مسجلاً؟ أرسل طلب انضمام:</p>
-    <input id="reqName" type="text" placeholder="اسمك الكامل" />
-    <input id="reqBranch" type="text" placeholder="الفرع / الجد (مثال: آل محمد)" />
-    <button class="btn-dark" style="width: 100%;" onclick="submitJoinRequest()">إرسال طلب دخول</button>
+    <hr style="border-color: var(--border); margin: 14px 0;" />
+    <p class="sub" style="margin: 0 0 6px;">دخول الإدارة:</p>
+    <input id="loginName" type="text" placeholder="مثال: عزام عبدالجبار القحطاني" />
+    <input id="loginPhone" type="tel" placeholder="مثال: 05*****" />
+    <input id="loginPin" type="password" inputmode="numeric" placeholder="الرمز السري" />
+    <button class="btn-dark" style="width: 100%; margin-top: 6px;" onclick="handleAdminLogin()">دخول المدير</button>
     <div id="gateMsg" class="sub" style="margin-top: 10px; color: var(--gold);"></div>
+  </div>
+
+  <div id="welcomeView" class="welcome-screen hidden">
+    <div class="logo" style="margin: 0 auto 14px;">ش</div>
+    <div class="welcome-text">ونععم وسبعين نعم يامرحبا ويامسهلا بمنصه الشعافيل</div>
+    <p class="sub" style="margin-bottom: 20px;">جاري توجيهك إلى المنصة...</p>
+    <button class="btn-gold" onclick="finishWelcome()">دخول مباشر الآن</button>
   </div>
 
   <div id="appView" class="container hidden">
@@ -247,7 +309,7 @@
         <div class="logo">ش</div>
         <div>
           <h1>منصة الشعافيل</h1>
-          <p id="sessionInfo">عزام عبدالجبار القحطاني (0538558125) — المنشئ والمدير</p>
+          <p id="sessionInfo">عزام عبدالجبار القحطاني — المنشئ والمدير</p>
         </div>
       </div>
       <div class="actions">
@@ -260,12 +322,11 @@
       <button class="tab btn-dark active" data-tab="tree" onclick="switchTab('tree')">شجرة الشعافيل</button>
       <button class="tab btn-dark" data-tab="history" onclick="switchTab('history')">تاريخ الشعافيل</button>
       <button class="tab btn-dark" data-tab="maker" onclick="switchTab('maker')">كلمة الصانع</button>
-      <button id="requestsTabBtn" class="tab btn-dark" data-tab="requests" onclick="switchTab('requests')">طلبات الدخول</button>
     </div>
 
     <div id="tab-tree" class="panel">
       <div class="toolbar">
-        <input id="searchInput" type="text" placeholder="ابحث عن اسم في شجرة الشعافيل..." oninput="renderTree()" />
+        <input id="searchInput" type="text" placeholder="ابحث عن اسم أو لقب في شجرة الشعافيل..." oninput="renderTree()" />
         <select id="branchFilter" onchange="renderTree()">
           <option value="ALL">كل فروع الشعافيل</option>
           <option value="آل محمد">آل محمد</option>
@@ -287,36 +348,132 @@
 
     <div id="tab-maker" class="panel hidden">
       <h2 style="color: var(--gold); margin-top: 0;">كلمة الصانع</h2>
-      <p>
-        أُنشئت هذه المنصة لخدمة <strong>الشعافيل</strong> وتيسير مراجعة الشجرة وتحديث الفروع
-        بأمان ووضوح، مع إمكانية حفظ نسخة احتياطية بصيغة JSON في أي وقت.
-      </p>
-    </div>
 
-    <div id="tab-requests" class="panel hidden">
-      <h2 style="color: var(--gold); margin-top: 0;">طلبات الدخول</h2>
-      <div id="requestsContainer"></div>
+      <div class="verse-box">
+        يا لابة الشعافيل أهل الطيب والشان<br />
+        عزٍّ توارثته البطون وتليده<br />
+        مجدٍ على وضح النقا ثابت أركان<br />
+        في كل موقف طيبهم ينفخر بيده
+      </div>
+
+      <p style="line-height: 1.9;">
+        اللهم اجمع شمل الشعافيل ولا تفرّقهم، وأدِم بينهم المودّة والوفاء والستر، واحفظ كبارهم
+        وبارك في ذريتهم، واجعل هذا العمل شاهداً على الترابط وصلة الرحم.
+      </p>
+
+      <div class="signature">
+        <span><strong>عزام عبدالجبار القحطاني</strong></span>
+        <span>سنة إنشاء الموقع: <strong>2026</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal بطاقة التعريف -->
+  <div id="memberModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalName" style="margin: 0; color: var(--gold); font-size: 20px;"></h3>
+          <div id="modalTitleBadge" class="sub" style="margin-top: 4px;"></div>
+        </div>
+        <button class="btn-dark" onclick="closeMemberModal()">إغلاق</button>
+      </div>
+
+      <div id="modalViewMode">
+        <div class="info-grid">
+          <div class="info-box">
+            <div class="info-label">اللقب</div>
+            <div id="modalNickname" class="info-value">—</div>
+          </div>
+          <div class="info-box">
+            <div class="info-label">الفرع</div>
+            <div id="modalBranch" class="info-value">—</div>
+          </div>
+          <div class="info-box">
+            <div class="info-label">الحالة</div>
+            <div id="modalStatus" class="info-value">—</div>
+          </div>
+          <div class="info-box">
+            <div class="info-label">سنة الميلاد</div>
+            <div id="modalBirthYear" class="info-value">غير مسجلة</div>
+          </div>
+        </div>
+
+        <div class="bio-box">
+          <div class="info-label">نبذة قصيرة</div>
+          <div id="modalBio" class="info-value" style="font-weight: 400;">لا توجد نبذة مسجلة.</div>
+        </div>
+
+        <div class="actions" style="justify-content: flex-end;">
+          <button id="modalEditBtn" class="btn-gold hidden" onclick="toggleModalEdit(true)">تعديل التفاصيل الكاملة</button>
+        </div>
+      </div>
+
+      <form id="modalEditForm" class="edit-form hidden" onsubmit="saveMemberDetails(event)">
+        <label>الاسم</label>
+        <input id="editName" type="text" required />
+
+        <label>اللقب</label>
+        <input id="editNickname" type="text" placeholder="مثال: أبو فهد، حكيم اللابة" />
+
+        <label>الفرع</label>
+        <input id="editBranch" type="text" placeholder="مثال: آل محمد" />
+
+        <label>الحالة</label>
+        <select id="editStatus">
+          <option value="حي">حي</option>
+          <option value="رحمه الله">رحمه الله</option>
+        </select>
+
+        <label>سنة الميلاد (اختياري)</label>
+        <input id="editBirthYear" type="text" placeholder="مثال: 1385هـ أو 1965" />
+
+        <label>نبذة قصيرة</label>
+        <textarea id="editBio" rows="3" placeholder="أدخل نبذة مختصرة عن الشخص..."></textarea>
+
+        <div class="actions" style="justify-content: flex-end; margin-top: 14px;">
+          <button type="button" class="btn-dark" onclick="toggleModalEdit(false)">إلغاء</button>
+          <button type="submit" class="btn-ok">حفظ التعديلات</button>
+        </div>
+      </form>
     </div>
   </div>
 
   <script>
-    const ADMIN_PHONE = "0538558125";
+    const ADMIN_PHONE = atob("MDUzODU1ODEyNQ==");
     const ADMIN_PIN = "252";
-    const STORAGE_KEY = "shafaeel_platform_v2";
+    const STORAGE_KEY = "shafaeel_platform_v5";
 
     const defaultData = {
       session: null,
       members: [
-        { id: 1, parentId: null, name: "شعفول (الجد الجامع)", branch: "آل عامر", gender: "ذكر", note: "الجذر التأسيسي للشعافيل" },
-        { id: 2, parentId: 1, name: "محمد الشعفولي", branch: "آل محمد", gender: "ذكر", note: "" },
-        { id: 3, parentId: 2, name: "عامر بن محمد الشعفولي", branch: "آل محمد", gender: "ذكر", note: "" },
-        { id: 4, parentId: 2, name: "ناصر بن محمد الشعفولي", branch: "آل محمد", gender: "ذكر", note: "" },
-        { id: 5, parentId: 2, name: "عبدالعزيز بن محمد الشعفولي", branch: "آل محمد", gender: "ذكر", note: "" }
-      ],
-      requests: []
+        {
+          id: 1, parentId: null, name: "شعفول (الجد الجامع)", nickname: "مؤسس اللابة",
+          branch: "آل عامر", status: "رحمه الله", birthYear: "",
+          bio: "الجذر التأسيسي لشجرة الشعافيل."
+        },
+        {
+          id: 2, parentId: 1, name: "محمد الشعفولي", nickname: "أبو عامر",
+          branch: "آل محمد", status: "رحمه الله", birthYear: "", bio: ""
+        },
+        {
+          id: 3, parentId: 2, name: "عامر بن محمد الشعفولي", nickname: "",
+          branch: "آل محمد", status: "حي", birthYear: "", bio: ""
+        },
+        {
+          id: 4, parentId: 2, name: "ناصر بن محمد الشعفولي", nickname: "",
+          branch: "آل محمد", status: "حي", birthYear: "", bio: ""
+        },
+        {
+          id: 5, parentId: 2, name: "عبدالعزيز بن محمد الشعفولي", nickname: "",
+          branch: "آل محمد", status: "حي", birthYear: "", bio: ""
+        }
+      ]
     };
 
     let state = loadState();
+    let activeModalMemberId = null;
+    let welcomeTimer = null;
 
     function isAdmin() {
       return Boolean(state.session && state.session.isAdmin === true);
@@ -335,93 +492,147 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    function handleLogin() {
-      const name = document.getElementById("loginName").value.trim();
+    function showWelcomeThenApp() {
+      clearTimeout(welcomeTimer);
+      document.getElementById("gateView").classList.add("hidden");
+      document.getElementById("appView").classList.add("hidden");
+      document.getElementById("welcomeView").classList.remove("hidden");
+
+      welcomeTimer = setTimeout(() => {
+        finishWelcome();
+      }, 2400);
+    }
+
+    function finishWelcome() {
+      clearTimeout(welcomeTimer);
+      document.getElementById("welcomeView").classList.add("hidden");
+      syncView();
+    }
+
+    function enterAsVisitor() {
+      state.session = { name: "زائر", phone: "", role: "مشاهد فقط", isAdmin: false };
+      document.getElementById("gateMsg").textContent = "";
+      saveState();
+      showWelcomeThenApp();
+    }
+
+    function handleAdminLogin() {
+      const name = document.getElementById("loginName").value.trim() || "عزام عبدالجبار القحطاني";
       const phone = document.getElementById("loginPhone").value.trim();
       const pin = document.getElementById("loginPin").value.trim();
       const msgEl = document.getElementById("gateMsg");
 
-      if (!name) {
-        msgEl.textContent = "اكتب الاسم الكامل للمتابعة.";
+      if (phone !== ADMIN_PHONE || pin !== ADMIN_PIN) {
+        msgEl.textContent = "رقم الجوال أو الرمز السري غير صحيح.";
         return;
       }
 
-      if (phone === ADMIN_PHONE || pin !== "") {
-        if (phone !== ADMIN_PHONE || pin !== ADMIN_PIN) {
-          msgEl.textContent = "بيانات المدير أو الرمز السري غير صحيحة.";
-          return;
-        }
-        state.session = {
-          name: name || "عزام عبدالجبار القحطاني",
-          phone: ADMIN_PHONE,
-          role: "المنشئ والمدير",
-          isAdmin: true
-        };
-      } else {
-        state.session = {
-          name,
-          phone: phone || "بدون رقم",
-          role: "مشاهد (صلاحيات محدودة)",
-          isAdmin: false
-        };
-      }
-
+      state.session = { name, phone: "05*****", role: "المنشئ والمدير", isAdmin: true };
       document.getElementById("loginPin").value = "";
       msgEl.textContent = "";
       saveState();
-      syncView();
+      showWelcomeThenApp();
     }
 
     function logout() {
+      clearTimeout(welcomeTimer);
       state.session = null;
+      closeMemberModal();
       saveState();
       syncView();
-    }
-
-    function submitJoinRequest() {
-      const name = document.getElementById("reqName").value.trim();
-      const branch = document.getElementById("reqBranch").value.trim() || "الشعافيل";
-      if (!name) {
-        document.getElementById("gateMsg").textContent = "اكتب اسمك قبل إرسال الطلب.";
-        return;
-      }
-      state.requests.push({ id: Date.now(), name, branch, status: "قيد المراجعة" });
-      saveState();
-      document.getElementById("gateMsg").textContent = "تم إرسال طلب انضمامك إلى إدارة الشعافيل.";
-      document.getElementById("reqName").value = "";
-      document.getElementById("reqBranch").value = "";
     }
 
     function syncView() {
       const loggedIn = Boolean(state.session);
-      document.getElementById("gateView").classList.toggle("hidden", loggedIn);
-      document.getElementById("appView").classList.toggle("hidden", !loggedIn);
+      const welcomeVisible = !document.getElementById("welcomeView").classList.contains("hidden");
+      document.getElementById("gateView").classList.toggle("hidden", loggedIn || welcomeVisible);
+      document.getElementById("appView").classList.toggle("hidden", !loggedIn || welcomeVisible);
 
-      if (loggedIn) {
+      if (loggedIn && !welcomeVisible) {
         const admin = isAdmin();
-        document.getElementById("sessionInfo").textContent =
-          `${state.session.name} (${state.session.phone}) — ${state.session.role}`;
+        document.getElementById("sessionInfo").textContent = admin
+          ? `${state.session.name} (${state.session.phone}) — ${state.session.role}`
+          : `${state.session.name} — ${state.session.role}`;
 
         document.getElementById("exportBtn").classList.toggle("hidden", !admin);
         document.getElementById("addBranchBtn").classList.toggle("hidden", !admin);
         document.getElementById("addRootBtn").classList.toggle("hidden", !admin);
-        document.getElementById("requestsTabBtn").classList.toggle("hidden", !admin);
-
-        if (!admin && !document.getElementById("tab-requests").classList.contains("hidden")) {
-          switchTab("tree");
-        }
-
         renderTree();
-        if (admin) renderRequests();
       }
     }
 
     function switchTab(tab) {
-      if (tab === "requests" && !isAdmin()) return;
       document.querySelectorAll(".tab").forEach(el => el.classList.toggle("active", el.dataset.tab === tab));
-      ["tree", "history", "maker", "requests"].forEach(name => {
+      ["tree", "history", "maker"].forEach(name => {
         document.getElementById("tab-" + name).classList.toggle("hidden", name !== tab);
       });
+    }
+
+    function openMemberModal(id) {
+      const m = state.members.find(item => item.id === id);
+      if (!m) return;
+      activeModalMemberId = id;
+
+      document.getElementById("modalName").textContent = m.name;
+      document.getElementById("modalTitleBadge").textContent = m.nickname ? `اللقب: ${m.nickname}` : "بطاقة تعريف فرد";
+      document.getElementById("modalNickname").textContent = m.nickname || "—";
+      document.getElementById("modalBranch").textContent = m.branch || "الشعافيل";
+
+      const statusEl = document.getElementById("modalStatus");
+      const statusText = m.status || "حي";
+      statusEl.textContent = statusText;
+      statusEl.className = "info-value " + (statusText === "رحمه الله" ? "status-deceased" : "status-alive");
+
+      document.getElementById("modalBirthYear").textContent = m.birthYear || "غير مسجلة";
+      document.getElementById("modalBio").textContent = m.bio || "لا توجد نبذة مسجلة.";
+
+      document.getElementById("modalEditBtn").classList.toggle("hidden", !isAdmin());
+      toggleModalEdit(false);
+      document.getElementById("memberModal").classList.remove("hidden");
+    }
+
+    function toggleModalEdit(editing) {
+      if (editing && !isAdmin()) return;
+      document.getElementById("modalViewMode").classList.toggle("hidden", editing);
+      document.getElementById("modalEditForm").classList.toggle("hidden", !editing);
+
+      if (editing && activeModalMemberId !== null) {
+        const m = state.members.find(item => item.id === activeModalMemberId);
+        if (!m) return;
+        document.getElementById("editName").value = m.name || "";
+        document.getElementById("editNickname").value = m.nickname || "";
+        document.getElementById("editBranch").value = m.branch || "الشعافيل";
+        document.getElementById("editStatus").value = m.status || "حي";
+        document.getElementById("editBirthYear").value = m.birthYear || "";
+        document.getElementById("editBio").value = m.bio || "";
+      }
+    }
+
+    function saveMemberDetails(e) {
+      e.preventDefault();
+      if (!isAdmin() || activeModalMemberId === null) return;
+      const m = state.members.find(item => item.id === activeModalMemberId);
+      if (!m) return;
+
+      m.name = document.getElementById("editName").value.trim() || m.name;
+      m.nickname = document.getElementById("editNickname").value.trim();
+      m.branch = document.getElementById("editBranch").value.trim() || "الشعافيل";
+      m.status = document.getElementById("editStatus").value;
+      m.birthYear = document.getElementById("editBirthYear").value.trim();
+      m.bio = document.getElementById("editBio").value.trim();
+
+      saveState();
+      renderTree();
+      openMemberModal(m.id);
+    }
+
+    function closeMemberModal() {
+      activeModalMemberId = null;
+      document.getElementById("memberModal").classList.add("hidden");
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === "memberModal") closeMemberModal();
     }
 
     function addBranch() {
@@ -445,12 +656,9 @@
       if (!name) return;
       const branch = document.getElementById("branchFilter").value;
       state.members.push({
-        id: Date.now(),
-        parentId: null,
-        name: name.trim(),
-        branch: branch === "ALL" ? "الشعافيل" : branch,
-        gender: "ذكر",
-        note: ""
+        id: Date.now(), parentId: null, name: name.trim(),
+        nickname: "", branch: branch === "ALL" ? "الشعافيل" : branch,
+        status: "حي", birthYear: "", bio: ""
       });
       saveState();
       renderTree();
@@ -462,24 +670,10 @@
       if (!name) return;
       const parent = state.members.find(m => m.id === parentId);
       state.members.push({
-        id: Date.now(),
-        parentId,
-        name: name.trim(),
-        branch: parent ? parent.branch : "الشعافيل",
-        gender: "ذكر",
-        note: ""
+        id: Date.now(), parentId, name: name.trim(),
+        nickname: "", branch: parent ? parent.branch : "الشعافيل",
+        status: "حي", birthYear: "", bio: ""
       });
-      saveState();
-      renderTree();
-    }
-
-    function editMember(id) {
-      if (!isAdmin()) return;
-      const member = state.members.find(m => m.id === id);
-      if (!member) return;
-      const name = prompt("تعديل الاسم:", member.name);
-      if (!name) return;
-      member.name = name.trim();
       saveState();
       renderTree();
     }
@@ -488,6 +682,7 @@
       if (!isAdmin()) return;
       if (!confirm("هل أنت متأكد من حذف هذا الاسم من شجرة الشعافيل؟")) return;
       state.members = state.members.filter(m => m.id !== id && m.parentId !== id);
+      if (activeModalMemberId === id) closeMemberModal();
       saveState();
       renderTree();
     }
@@ -499,7 +694,10 @@
       const admin = isAdmin();
 
       const list = state.members.filter(m => {
-        const matchText = !q || m.name.toLowerCase().includes(q) || (m.branch || "").toLowerCase().includes(q);
+        const matchText = !q
+          || m.name.toLowerCase().includes(q)
+          || (m.nickname || "").toLowerCase().includes(q)
+          || (m.branch || "").toLowerCase().includes(q);
         const matchBranch = branch === "ALL" || m.branch === branch || m.parentId === null;
         return matchText && matchBranch;
       });
@@ -509,54 +707,28 @@
         return;
       }
 
-      container.innerHTML = list.map(m => `
-        <div class="node-card" style="margin-right: ${m.parentId ? 24 : 0}px;">
-          <div class="node-meta">
-            <strong style="font-size: 16px;">${m.name}</strong>
-            <span class="badge">${m.branch || "الشعافيل"}</span>
-            <span class="badge">${m.gender || "ذكر"}</span>
-            ${m.note ? `<span class="sub">${m.note}</span>` : ""}
-          </div>
-          ${admin ? `
-            <div class="actions">
-              <button class="btn-gold" onclick="addChild(${m.id})">+ إضافة ذرية</button>
-              <button class="btn-dark" onclick="editMember(${m.id})">تعديل</button>
-              <button class="btn-danger" onclick="deleteMember(${m.id})">حذف</button>
+      container.innerHTML = list.map(m => {
+        const status = m.status || "حي";
+        const statusClass = status === "رحمه الله" ? "status-deceased" : "status-alive";
+        return `
+          <div class="node-card" style="margin-right: ${m.parentId ? 24 : 0}px;">
+            <div class="node-meta">
+              <button class="member-name-btn" onclick="openMemberModal(${m.id})">${m.name}</button>
+              ${m.nickname ? `<span class="badge">${m.nickname}</span>` : ""}
+              <span class="badge">${m.branch || "الشعافيل"}</span>
+              <span class="badge ${statusClass}">${status}</span>
+              ${m.birthYear ? `<span class="sub">مواليد: ${m.birthYear}</span>` : ""}
             </div>
-          ` : ""}
-        </div>
-      `).join("");
-    }
-
-    function renderRequests() {
-      if (!isAdmin()) return;
-      const container = document.getElementById("requestsContainer");
-      if (!state.requests.length) {
-        container.innerHTML = `<p class="sub">لا توجد طلبات دخول حالياً.</p>`;
-        return;
-      }
-      container.innerHTML = state.requests.map(r => `
-        <div class="request-card">
-          <div>
-            <strong>${r.name}</strong>
-            <span class="badge">${r.branch}</span>
-            <span class="sub"> — ${r.status}</span>
+            ${admin ? `
+              <div class="actions">
+                <button class="btn-gold" onclick="addChild(${m.id})">+ إضافة ذرية</button>
+                <button class="btn-dark" onclick="openMemberModal(${m.id})">بطاقة / تعديل</button>
+                <button class="btn-danger" onclick="deleteMember(${m.id})">حذف</button>
+              </div>
+            ` : ""}
           </div>
-          <div class="actions">
-            <button class="btn-ok" onclick="updateRequest(${r.id}, 'مقبول')">قبول</button>
-            <button class="btn-danger" onclick="updateRequest(${r.id}, 'مرفوض')">رفض</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function updateRequest(id, status) {
-      if (!isAdmin()) return;
-      const req = state.requests.find(r => r.id === id);
-      if (!req) return;
-      req.status = status;
-      saveState();
-      renderRequests();
+        `;
+      }).join("");
     }
 
     function exportJSON() {
