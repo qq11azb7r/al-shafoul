@@ -3,100 +3,199 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة الشعافيل — شجرة العائلة</title>
+  <title>منصة الشعافيل — شجرة العائلة (تحت التجريب)</title>
   <style>
     :root {
-      --bg-dark: #071911;
-      --bg-panel: #0d261b;
-      --bg-card: #123324;
-      --gold: #e0b43b;
-      --gold-soft: rgba(224, 180, 59, 0.18);
-      --border: rgba(224, 180, 59, 0.35);
-      --text: #f3f6f4;
-      --muted: #b7c9c0;
-      --danger: #b9382d;
-      --ok: #237a57;
+      --bg-dark: #05130d;
+      --bg-panel: rgba(11, 34, 24, 0.88);
+      --bg-card: rgba(18, 53, 37, 0.92);
+      --gold: #e8be46;
+      --gold-bright: #ffe07d;
+      --gold-soft: rgba(232, 190, 70, 0.16);
+      --border: rgba(232, 190, 70, 0.36);
+      --text: #f5f8f6;
+      --muted: #bdd0c6;
+      --danger: #c23b30;
+      --ok: #25875f;
     }
 
     * { box-sizing: border-box; font-family: "Tahoma", "Segoe UI", sans-serif; }
 
     body {
       margin: 0;
-      background: radial-gradient(circle at top, #123827 0%, var(--bg-dark) 70%);
+      background:
+        radial-gradient(circle at 15% 0%, rgba(232, 190, 70, 0.14), transparent 42%),
+        radial-gradient(circle at 85% 15%, rgba(37, 135, 95, 0.22), transparent 48%),
+        linear-gradient(180deg, #092117 0%, var(--bg-dark) 75%);
       color: var(--text);
       min-height: 100vh;
       padding: 20px;
+      perspective: 1400px;
+      overflow-x: hidden;
+    }
+
+    .ambient-orb {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.35;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+    .orb-gold { top: -120px; right: -120px; background: rgba(232, 190, 70, 0.32); }
+    .orb-emerald { bottom: -160px; left: -120px; background: rgba(34, 155, 104, 0.38); animation-delay: -6s; }
+
+    @keyframes floatOrb {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(-24px, 28px, 0) scale(1.08); }
+    }
+
+    .beta-ribbon {
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+      margin: 0 auto 16px;
+      max-width: 1120px;
+      background: linear-gradient(90deg, rgba(232,190,70,0.18), rgba(14,44,30,0.94), rgba(232,190,70,0.18));
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.14);
+      font-size: 13px;
+    }
+
+    .beta-tag {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #081c13;
+      font-weight: 900;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.4px;
+      box-shadow: 0 4px 12px rgba(232,190,70,0.35);
     }
 
     .container { max-width: 1120px; margin: 0 auto; }
 
+    .header-card, .panel, .gate-box, .welcome-screen, .modal-card {
+      backdrop-filter: blur(14px);
+      box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.5),
+        0 2px 0 rgba(255, 224, 125, 0.22) inset,
+        0 -4px 14px rgba(0, 0, 0, 0.4) inset;
+    }
+
     .header-card {
-      background: linear-gradient(135deg, #0d2b1e, #153e2b);
+      background: linear-gradient(135deg, rgba(14, 46, 32, 0.96), rgba(23, 72, 49, 0.92));
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px 22px;
+      border-radius: 22px;
+      padding: 20px 24px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
     .brand { display: flex; align-items: center; gap: 14px; }
 
     .logo {
-      width: 56px;
-      height: 56px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
-      background: var(--gold);
-      color: #091d14;
+      background: radial-gradient(circle at 30% 25%, #fff2b2, var(--gold) 58%, #9c7212 100%);
+      color: #081c13;
       display: grid;
       place-items: center;
       font-weight: 900;
-      font-size: 26px;
-      box-shadow: 0 0 0 4px rgba(224,180,59,0.22);
+      font-size: 28px;
+      box-shadow:
+        0 10px 22px rgba(0, 0, 0, 0.55),
+        0 0 0 4px rgba(232, 190, 70, 0.22),
+        0 0 28px rgba(232, 190, 70, 0.28);
+      transform: translateZ(18px);
     }
 
-    .brand h1 { margin: 0; font-size: 22px; color: var(--gold); }
+    .brand h1 { margin: 0; font-size: 23px; color: var(--gold-bright); text-shadow: 0 3px 12px rgba(0,0,0,0.6); }
     .brand p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
 
     .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
     button, input, select, textarea {
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       font-size: 14px;
     }
 
     button {
       cursor: pointer;
-      padding: 8px 14px;
+      padding: 9px 15px;
       font-weight: 700;
-      transition: 0.18s ease;
+      transition: transform 0.16s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      transform: translateY(0);
     }
 
-    .btn-gold { background: var(--gold); color: #091d14; border-color: var(--gold); }
-    .btn-gold:hover { filter: brightness(1.07); }
-    .btn-dark { background: var(--bg-panel); color: var(--gold); }
-    .btn-danger { background: var(--danger); color: #fff; border-color: transparent; }
-    .btn-ok { background: var(--ok); color: #fff; border-color: transparent; }
+    button:active { transform: translateY(2px) scale(0.98); }
+
+    .btn-gold {
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+      color: #081c13;
+      border-color: rgba(255, 232, 150, 0.7);
+      box-shadow: 0 6px 0 #8a6410, 0 10px 20px rgba(0,0,0,0.4);
+    }
+    .btn-gold:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+    .btn-dark {
+      background: linear-gradient(180deg, #153c2b, #0b2218);
+      color: var(--gold-bright);
+      box-shadow: 0 5px 0 #05110c, 0 8px 16px rgba(0,0,0,0.35);
+    }
+    .btn-dark:hover { transform: translateY(-1px); border-color: var(--gold); }
+
+    .btn-danger {
+      background: linear-gradient(180deg, #d84b3f, var(--danger));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 5px 0 #6b1d17;
+    }
+
+    .btn-ok {
+      background: linear-gradient(180deg, #2ea674, var(--ok));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 5px 0 #134731;
+    }
 
     .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
-    .tab.active { background: var(--gold); color: #091d14; }
+    .tab.active {
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+      color: #081c13;
+      box-shadow: 0 6px 0 #8a6410, 0 12px 24px rgba(232,190,70,0.22);
+    }
 
     .panel {
       background: var(--bg-panel);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
+      border-radius: 22px;
+      padding: 22px;
     }
 
     .notice-bar {
-      background: rgba(224, 180, 59, 0.1);
+      background: linear-gradient(90deg, rgba(232, 190, 70, 0.14), rgba(16, 49, 34, 0.7));
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
+      border-radius: 14px;
+      padding: 11px 15px;
       margin-bottom: 14px;
       font-size: 13px;
       color: var(--muted);
@@ -109,11 +208,12 @@
 
     .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
     .toolbar input, .toolbar select {
-      background: var(--bg-dark);
+      background: rgba(6, 20, 14, 0.9);
       color: var(--text);
-      padding: 10px 14px;
+      padding: 11px 14px;
       flex: 1;
       min-width: 190px;
+      box-shadow: inset 0 3px 8px rgba(0,0,0,0.45);
     }
 
     .section-bar {
@@ -128,120 +228,138 @@
     }
 
     .section-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pill.active { background: var(--gold); color: #091d14; }
+    .pill.active {
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+      color: #081c13;
+      box-shadow: 0 5px 0 #8a6410;
+    }
 
-    .tree-branch { margin-top: 8px; }
+    .tree-branch { margin-top: 10px; }
 
     .tree-children {
       margin-right: 26px;
-      padding-right: 14px;
-      border-right: 2px dashed rgba(224, 180, 59, 0.35);
+      padding-right: 16px;
+      border-right: 2px solid rgba(232, 190, 70, 0.35);
+      box-shadow: inset -4px 0 12px -8px rgba(232, 190, 70, 0.35);
     }
 
     .node-card {
-      background: var(--bg-card);
+      background: linear-gradient(145deg, rgba(24, 71, 49, 0.95), rgba(13, 39, 27, 0.95));
       border: 1px solid var(--border);
-      border-right: 5px solid var(--gold);
-      border-radius: 14px;
-      padding: 12px 15px;
-      margin-bottom: 8px;
+      border-right: 6px solid var(--gold);
+      border-radius: 16px;
+      padding: 13px 16px;
+      margin-bottom: 10px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .node-card:hover {
+      transform: translate3d(0, -3px, 12px);
+      border-color: var(--gold-bright);
+      box-shadow: 0 18px 32px rgba(0,0,0,0.52), 0 0 22px rgba(232,190,70,0.14);
     }
 
     .node-left { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 
     .toggle-arrow {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       padding: 0;
       display: inline-grid;
       place-items: center;
-      border-radius: 8px;
-      background: var(--bg-dark);
-      color: var(--gold);
+      border-radius: 10px;
+      background: #071911;
+      color: var(--gold-bright);
       font-size: 13px;
+      box-shadow: 0 4px 0 #030c08;
     }
 
-    .toggle-spacer { width: 30px; display: inline-block; }
+    .toggle-spacer { width: 32px; display: inline-block; }
 
     .member-name-btn {
       background: none;
       border: none;
       padding: 0;
+      box-shadow: none;
       color: var(--text);
       font-size: 16px;
       font-weight: 800;
       text-decoration: underline;
-      text-decoration-color: rgba(224,180,59,0.5);
+      text-decoration-color: rgba(232,190,70,0.55);
       text-underline-offset: 4px;
     }
-    .member-name-btn:hover { color: var(--gold); }
+    .member-name-btn:hover { color: var(--gold-bright); transform: none; }
 
     .badge {
       background: var(--gold-soft);
-      color: var(--gold);
+      color: var(--gold-bright);
       border: 1px solid var(--border);
-      padding: 2px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.25);
     }
 
-    .status-alive { background: rgba(35, 122, 87, 0.25); color: #8ce0b8; border-color: rgba(140, 224, 184, 0.35); }
-    .status-deceased { background: rgba(185, 56, 45, 0.22); color: #f3b5af; border-color: rgba(243, 181, 175, 0.35); }
+    .status-alive { background: rgba(37, 135, 95, 0.28); color: #96ecc3; border-color: rgba(150, 236, 195, 0.4); }
+    .status-deceased { background: rgba(194, 59, 48, 0.25); color: #f7bcb6; border-color: rgba(247, 188, 182, 0.4); }
 
     .sub { color: var(--muted); font-size: 13px; }
 
     .gate-box {
-      max-width: 450px;
-      margin: 60px auto;
+      max-width: 460px;
+      margin: 46px auto;
       background: var(--bg-panel);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px;
+      border-radius: 26px;
+      padding: 30px;
       text-align: center;
+      transform: rotateX(2deg);
     }
 
     .gate-box input {
       width: 100%;
       padding: 12px;
       margin: 10px 0;
-      background: var(--bg-dark);
+      background: rgba(6, 20, 14, 0.92);
       color: var(--text);
     }
 
     .welcome-screen {
-      max-width: 640px;
-      margin: 90px auto;
-      background: linear-gradient(145deg, #0e2e20, #16442f);
+      max-width: 650px;
+      margin: 72px auto;
+      background: linear-gradient(145deg, rgba(16, 53, 37, 0.97), rgba(25, 79, 54, 0.95));
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 40px 28px;
+      border-radius: 28px;
+      padding: 42px 30px;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
     }
 
     .welcome-text {
-      color: var(--gold);
-      font-size: 24px;
+      color: var(--gold-bright);
+      font-size: 25px;
       font-weight: 900;
       line-height: 1.8;
-      margin: 14px 0 22px;
+      margin: 14px 0 12px;
+      text-shadow: 0 6px 20px rgba(0,0,0,0.55);
     }
 
     .verse-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-right: 4px solid var(--gold);
-      border-radius: 14px;
+      border-right: 5px solid var(--gold);
+      border-radius: 16px;
       padding: 16px 18px;
       margin: 14px 0;
       line-height: 2;
-      color: var(--gold);
+      color: var(--gold-bright);
       font-weight: 700;
     }
 
@@ -260,7 +378,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.76);
+      backdrop-filter: blur(6px);
       display: grid;
       place-items: center;
       padding: 18px;
@@ -269,12 +388,11 @@
 
     .modal-card {
       width: 100%;
-      max-width: 520px;
+      max-width: 530px;
       background: var(--bg-panel);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+      border-radius: 24px;
+      padding: 24px;
     }
 
     .modal-header {
@@ -297,8 +415,9 @@
     .info-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 10px 12px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.28);
     }
 
     .info-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
@@ -307,7 +426,7 @@
     .bio-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 12px 14px;
       line-height: 1.8;
       margin-bottom: 16px;
@@ -323,7 +442,7 @@
     .edit-form input, .edit-form select, .edit-form textarea {
       width: 100%;
       padding: 10px 12px;
-      background: var(--bg-dark);
+      background: rgba(6, 20, 14, 0.92);
       color: var(--text);
     }
 
@@ -331,10 +450,19 @@
   </style>
 </head>
 <body>
+  <div class="ambient-orb orb-gold"></div>
+  <div class="ambient-orb orb-emerald"></div>
+
+  <div class="beta-ribbon">
+    <span class="beta-tag">تحت التجريب</span>
+    <span>منصة الشعافيل قيد التطوير والتحديث المستمر — قد تتغير بعض التفاصيل أو الأسماء أثناء الاختبار.</span>
+  </div>
+
   <div id="gateView" class="gate-box">
     <div class="logo" style="margin: 0 auto 14px;">ش</div>
-    <h2 style="margin: 0 0 8px; color: var(--gold);">بوابة منصة الشعافيل</h2>
-    <p class="sub">دخول الزائر مباشر للمشاهدة، ودخول المدير بالرمز السري</p>
+    <span class="beta-tag" style="display:inline-block; margin-bottom:8px;">نسخة تجريبية 3D</span>
+    <h2 style="margin: 0 0 8px; color: var(--gold-bright);">بوابة منصة الشعافيل</h2>
+    <p class="sub">الموقع تحت التجريب — دخول الزائر مباشر للمشاهدة، ودخول المدير بالرمز السري</p>
 
     <button class="btn-gold" style="width: 100%; margin: 12px 0 18px;" onclick="enterAsVisitor()">دخول كزائر (مشاهدة فقط)</button>
 
@@ -344,22 +472,26 @@
     <input id="loginPhone" type="tel" placeholder="مثال: 05*****" />
     <input id="loginPin" type="password" inputmode="numeric" placeholder="الرمز السري" />
     <button class="btn-dark" style="width: 100%; margin-top: 6px;" onclick="handleAdminLogin()">دخول المدير</button>
-    <div id="gateMsg" class="sub" style="margin-top: 10px; color: var(--gold);"></div>
+    <div id="gateMsg" class="sub" style="margin-top: 10px; color: var(--gold-bright);"></div>
   </div>
 
   <div id="welcomeView" class="welcome-screen hidden">
     <div class="logo" style="margin: 0 auto 14px;">ش</div>
+    <span class="beta-tag">إصدار تجريبي</span>
     <div class="welcome-text">ونععم وسبعين نعم يامرحبا ويامسهلا بمنصه الشعافيل</div>
-    <p class="sub" style="margin-bottom: 20px;">جاري توجيهك إلى المنصة...</p>
+    <p class="sub" style="margin-bottom: 20px;">الموقع تحت التجريب — جاري توجيهك إلى المنصة...</p>
     <button class="btn-gold" onclick="finishWelcome()">دخول مباشر الآن</button>
   </div>
 
   <div id="appView" class="container hidden">
-    <div class="header-card">
+    <div id="headerTilt" class="header-card">
       <div class="brand">
         <div class="logo">ش</div>
         <div>
-          <h1>منصة الشعافيل</h1>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <h1>منصة الشعافيل</h1>
+            <span class="beta-tag">تحت التجريب</span>
+          </div>
           <p id="sessionInfo">عزام عبدالجبار القحطاني — المنشئ والمدير</p>
         </div>
       </div>
@@ -379,12 +511,12 @@
 
     <div id="tab-tree" class="panel">
       <div class="notice-bar">
-        <span id="syncStatus">الحفظ الحالي محلي على هذا الجهاز (لا يوجد ربط سحابي مفعّل للظهور التلقائي في الجوالات الأخرى).</span>
+        <span id="syncStatus">النسخة تحت التجريب والحفظ الحالي محلي على هذا الجهاز (لا يوجد ربط سحابي مفعّل للظهور التلقائي في الجوالات الأخرى).</span>
         <button id="syncConfigBtn" class="btn-dark" onclick="configureSyncEndpoint()">ربط مزامنة (اختياري)</button>
       </div>
 
       <div class="toolbar">
-        <input id="searchInput" type="text" placeholder="ابحث عن اسم أو لقب في شجرة الشعافيل..." oninput="renderTree()" />
+        <input id="searchInput" type="text" placeholder="ابحث عن اسم أو لقب أو مكان ميلاد في شجرة الشعافيل..." oninput="renderTree()" />
         <select id="branchFilter" onchange="renderTree()">
           <option value="ALL">كل فروع الشعافيل</option>
           <option value="آل محمد">آل محمد</option>
@@ -410,15 +542,15 @@
     </div>
 
     <div id="tab-history" class="panel hidden">
-      <h2 style="color: var(--gold); margin-top: 0;">تاريخ الشعافيل</h2>
+      <h2 style="color: var(--gold-bright); margin-top: 0;">تاريخ الشعافيل</h2>
       <p>
         تُعدّ منصة <strong>الشعافيل</strong> مرجعاً جامعاً لحفظ التسلسل النسبي وتوثيق الفروع والأجيال
-        بأسلوب منظم يحفظ الموروث العائلي للأبناء والأحفاد.
+        بأسلوب منظم يحفظ الموروث العائلي للأبناء والأحفاد. (البيانات المعروضة حالياً ضمن مرحلة التجريب).
       </p>
     </div>
 
     <div id="tab-maker" class="panel hidden">
-      <h2 style="color: var(--gold); margin-top: 0;">كلمة الصانع</h2>
+      <h2 style="color: var(--gold-bright); margin-top: 0;">كلمة الصانع</h2>
 
       <div class="verse-box">
         يا لابة الشعافيل أهل الطيب والشان<br />
@@ -434,7 +566,7 @@
 
       <div class="signature">
         <span><strong>عزام عبدالجبار القحطاني</strong></span>
-        <span>سنة إنشاء الموقع: <strong>2026</strong></span>
+        <span>سنة إنشاء الموقع: <strong>2026</strong> — نسخة تجريبية</span>
       </div>
     </div>
   </div>
@@ -444,7 +576,7 @@
     <div class="modal-card">
       <div class="modal-header">
         <div>
-          <h3 id="modalName" style="margin: 0; color: var(--gold); font-size: 20px;"></h3>
+          <h3 id="modalName" style="margin: 0; color: var(--gold-bright); font-size: 20px;"></h3>
           <div id="modalTitleBadge" class="sub" style="margin-top: 4px;"></div>
         </div>
         <button class="btn-dark" onclick="closeMemberModal()">إغلاق</button>
@@ -530,7 +662,7 @@
   <script>
     const ADMIN_PHONE = atob("MDUzODU1ODEyNQ==");
     const ADMIN_PIN = "252";
-    const STORAGE_KEY = "shafaeel_platform_v8";
+    const STORAGE_KEY = "shafaeel_platform_v9";
     const SYNC_URL_KEY = "shafaeel_sync_url_v1";
 
     const defaultData = {
@@ -559,6 +691,20 @@
     let currentSection = "ALL";
     let activeModalMemberId = null;
     let welcomeTimer = null;
+
+    // تأثير إمالة 3D خفيف للهيدر
+    const headerTilt = document.getElementById("headerTilt");
+    if (headerTilt) {
+      headerTilt.addEventListener("mousemove", (e) => {
+        const rect = headerTilt.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        headerTilt.style.transform = `rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateZ(8px)`;
+      });
+      headerTilt.addEventListener("mouseleave", () => {
+        headerTilt.style.transform = "rotateY(0deg) rotateX(0deg) translateZ(0px)";
+      });
+    }
 
     function isAdmin() {
       return Boolean(state.session && state.session.isAdmin === true);
@@ -601,7 +747,7 @@
     async function pullRemoteSnapshot() {
       const url = getSyncUrl();
       if (!url) {
-        updateSyncStatus("الحفظ الحالي محلي على هذا الجهاز (لا يوجد ربط سحابي مفعّل للظهور التلقائي في الجوالات الأخرى).");
+        updateSyncStatus("النسخة تحت التجريب والحفظ الحالي محلي على هذا الجهاز (لا يوجد ربط سحابي مفعّل للظهور التلقائي في الجوالات الأخرى).");
         return;
       }
       try {
