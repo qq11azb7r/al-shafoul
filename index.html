@@ -181,11 +181,7 @@
       box-shadow: 0 4px 0 #134731;
     }
 
-    .btn-sm {
-      padding: 6px 11px;
-      font-size: 12.5px;
-      border-radius: 10px;
-    }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 10px; }
 
     .stats-grid {
       display: grid;
@@ -275,6 +271,7 @@
       border-right: 2px solid rgba(230, 188, 69, 0.35);
       box-shadow: inset -4px 0 12px -8px rgba(230, 188, 69, 0.35);
     }
+    .tree-children.collapsed { display: none; }
 
     .node-card {
       background: linear-gradient(145deg, rgba(23, 68, 47, 0.95), rgba(12, 37, 26, 0.95));
@@ -288,40 +285,30 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      transform-style: preserve-3d;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
       box-shadow: 0 10px 22px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.08);
-    }
-
-    .node-card:hover {
-      transform: translate3d(0, -3px, 12px);
-      border-color: var(--gold-bright);
-      box-shadow: 0 18px 32px rgba(0,0,0,0.52), 0 0 22px rgba(230,188,69,0.14);
     }
 
     .node-left { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 
     .toggle-arrow {
-      width: 34px;
-      height: 34px;
+      width: 38px;
+      height: 38px;
+      padding: 0;
       display: inline-grid;
       place-items: center;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #071911;
       color: var(--gold-bright);
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 900;
       cursor: pointer;
       user-select: none;
       touch-action: manipulation;
       box-shadow: 0 4px 0 #030c08;
-      transition: transform 0.14s ease, border-color 0.14s ease;
     }
-    .toggle-arrow:hover { border-color: var(--gold-bright); transform: scale(1.06); }
-    .toggle-arrow:active { transform: translateY(2px); }
-
-    .toggle-spacer { width: 34px; display: inline-block; }
+    .toggle-arrow:hover { border-color: var(--gold-bright); }
+    .toggle-spacer { width: 38px; display: inline-block; }
 
     .member-name-btn {
       background: none;
@@ -361,7 +348,6 @@
       border-radius: 28px;
       padding: 32px 28px;
       text-align: center;
-      transform: rotateX(2deg);
     }
 
     .gate-divider {
@@ -372,41 +358,12 @@
       color: var(--muted);
       font-size: 12px;
     }
-    .gate-divider::before, .gate-divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
+    .gate-divider::before, .gate-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
 
-    .dev-box {
-      background: var(--bg-card-soft);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      text-align: right;
-    }
-
-    .dev-box label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--gold-bright);
-      margin-bottom: 8px;
-    }
-
+    .dev-box { background: var(--bg-card-soft); border: 1px solid var(--border); border-radius: 18px; padding: 16px; text-align: right; }
+    .dev-box label { display: block; font-size: 13px; font-weight: 700; color: var(--gold-bright); margin-bottom: 8px; }
     .dev-row { display: flex; gap: 8px; align-items: stretch; }
-
-    .dev-row input {
-      flex: 1;
-      padding: 11px 14px;
-      background: rgba(5, 17, 12, 0.95);
-      color: var(--text);
-      text-align: center;
-      letter-spacing: 3px;
-      font-weight: 800;
-      font-size: 16px;
-    }
+    .dev-row input { flex: 1; padding: 11px 14px; background: rgba(5, 17, 12, 0.95); color: var(--text); text-align: center; letter-spacing: 3px; font-weight: 800; font-size: 16px; }
 
     .welcome-screen {
       max-width: 650px;
@@ -418,14 +375,7 @@
       text-align: center;
     }
 
-    .welcome-text {
-      color: var(--gold-bright);
-      font-size: 25px;
-      font-weight: 900;
-      line-height: 1.8;
-      margin: 14px 0 12px;
-      text-shadow: 0 6px 20px rgba(0,0,0,0.55);
-    }
+    .welcome-text { color: var(--gold-bright); font-size: 25px; font-weight: 900; line-height: 1.8; margin: 14px 0 12px; }
 
     .verse-box {
       background: var(--bg-card);
@@ -462,66 +412,15 @@
       z-index: 999;
     }
 
-    .modal-card {
-      width: 100%;
-      max-width: 530px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 24px;
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
-
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .info-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 12px;
-      box-shadow: 0 6px 14px rgba(0,0,0,0.28);
-    }
-
+    .modal-card { width: 100%; max-width: 530px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 24px; padding: 24px; }
+    .modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; }
+    .info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .info-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; }
     .info-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
     .info-value { font-size: 14px; font-weight: 700; color: var(--text); }
-
-    .bio-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      line-height: 1.8;
-      margin-bottom: 16px;
-    }
-
-    .edit-form label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin: 8px 0 4px;
-    }
-
-    .edit-form input, .edit-form select, .edit-form textarea {
-      width: 100%;
-      padding: 10px 12px;
-      background: rgba(6, 20, 14, 0.92);
-      color: var(--text);
-    }
-
+    .bio-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; line-height: 1.8; margin-bottom: 16px; }
+    .edit-form label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 4px; }
+    .edit-form input, .edit-form select, .edit-form textarea { width: 100%; padding: 10px 12px; background: rgba(6, 20, 14, 0.92); color: var(--text); }
     .hidden { display: none; }
   </style>
 </head>
@@ -539,11 +438,8 @@
     <span class="beta-tag" style="display:inline-block; margin-bottom:8px;">نسخة تجريبية 3D</span>
     <h2 style="margin: 0 0 8px; color: var(--gold-bright);">بوابة منصة الشعافيل</h2>
     <p class="sub" style="margin-bottom: 18px;">تصفّح شجرة العائلة مباشرة كزائر</p>
-
     <button class="btn-gold" style="width: 100%; padding: 12px; font-size: 15px;" onclick="enterAsVisitor()">دخول المنصة</button>
-
     <div class="gate-divider">خاص بالمطور</div>
-
     <div class="dev-box">
       <label for="loginPin">الرقم السري للمطور</label>
       <div class="dev-row">
@@ -584,22 +480,10 @@
     </div>
 
     <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-label">الأسماء المسجلة</div>
-        <div id="statTotal" class="stat-value">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">الأحياء</div>
-        <div id="statAlive" class="stat-value">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">رحمهم الله</div>
-        <div id="statDeceased" class="stat-value">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">الفروع</div>
-        <div id="statBranches" class="stat-value">0</div>
-      </div>
+      <div class="stat-card"><div class="stat-label">الأسماء المسجلة</div><div id="statTotal" class="stat-value">0</div></div>
+      <div class="stat-card"><div class="stat-label">الأحياء</div><div id="statAlive" class="stat-value">0</div></div>
+      <div class="stat-card"><div class="stat-label">رحمهم الله</div><div id="statDeceased" class="stat-value">0</div></div>
+      <div class="stat-card"><div class="stat-label">الفروع</div><div id="statBranches" class="stat-value">0</div></div>
     </div>
 
     <div class="tabs">
@@ -641,27 +525,18 @@
 
     <div id="tab-history" class="panel hidden">
       <h2 style="color: var(--gold-bright); margin-top: 0;">تاريخ الشعافيل</h2>
-      <p>
-        تُعدّ منصة <strong>الشعافيل</strong> مرجعاً جامعاً لحفظ التسلسل النسبي وتوثيق الفروع والأجيال
-        بأسلوب منظم يحفظ الموروث العائلي للأبناء والأحفاد. (البيانات المعروضة حالياً ضمن مرحلة التجريب).
-      </p>
+      <p>تُعدّ منصة <strong>الشعافيل</strong> مرجعاً جامعاً لحفظ التسلسل النسبي وتوثيق الفروع والأجيال بأسلوب منظم يحفظ الموروث العائلي للأبناء والأحفاد. (البيانات المعروضة حالياً ضمن مرحلة التجريب).</p>
     </div>
 
     <div id="tab-maker" class="panel hidden">
       <h2 style="color: var(--gold-bright); margin-top: 0;">كلمة الصانع</h2>
-
       <div class="verse-box">
         يا لابة الشعافيل أهل الطيب والشان<br />
         عزٍّ توارثته البطون وتليده<br />
         مجدٍ على وضح النقا ثابت أركان<br />
         في كل موقف طيبهم ينفخر بيده
       </div>
-
-      <p style="line-height: 1.9;">
-        اللهم اجمع شمل الشعافيل ولا تفرّقهم، وأدِم بينهم المودّة والوفاء والستر، واحفظ كبارهم
-        وبارك في ذريتهم، واجعل هذا العمل شاهداً على الترابط وصلة الرحم.
-      </p>
-
+      <p style="line-height: 1.9;">اللهم اجمع شمل الشعافيل ولا تفرّقهم، وأدِم بينهم المودّة والوفاء والستر، واحفظ كبارهم وبارك في ذريتهم، واجعل هذا العمل شاهداً على الترابط وصلة الرحم.</p>
       <div class="signature">
         <span><strong>عزام عبدالجبار الشعفولي</strong></span>
         <span>سنة إنشاء الموقع: <strong>2026</strong> — نسخة تجريبية</span>
@@ -669,7 +544,6 @@
     </div>
   </div>
 
-  <!-- Modal بطاقة التعريف -->
   <div id="memberModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event)">
     <div class="modal-card">
       <div class="modal-header">
@@ -679,75 +553,29 @@
         </div>
         <button class="btn-dark btn-sm" onclick="closeMemberModal()">إغلاق</button>
       </div>
-
       <div id="modalViewMode">
         <div class="info-grid">
-          <div class="info-box">
-            <div class="info-label">اللقب</div>
-            <div id="modalNickname" class="info-value">—</div>
-          </div>
-          <div class="info-box">
-            <div class="info-label">القسم</div>
-            <div id="modalGender" class="info-value">—</div>
-          </div>
-          <div class="info-box">
-            <div class="info-label">الفرع</div>
-            <div id="modalBranch" class="info-value">—</div>
-          </div>
-          <div class="info-box">
-            <div class="info-label">الحالة</div>
-            <div id="modalStatus" class="info-value">—</div>
-          </div>
-          <div class="info-box">
-            <div class="info-label">سنة الميلاد</div>
-            <div id="modalBirthYear" class="info-value">غير مسجلة</div>
-          </div>
-          <div class="info-box">
-            <div class="info-label">مكان الميلاد</div>
-            <div id="modalBirthPlace" class="info-value">غير مسجل</div>
-          </div>
+          <div class="info-box"><div class="info-label">اللقب</div><div id="modalNickname" class="info-value">—</div></div>
+          <div class="info-box"><div class="info-label">القسم</div><div id="modalGender" class="info-value">—</div></div>
+          <div class="info-box"><div class="info-label">الفرع</div><div id="modalBranch" class="info-value">—</div></div>
+          <div class="info-box"><div class="info-label">الحالة</div><div id="modalStatus" class="info-value">—</div></div>
+          <div class="info-box"><div class="info-label">سنة الميلاد</div><div id="modalBirthYear" class="info-value">غير مسجلة</div></div>
+          <div class="info-box"><div class="info-label">مكان الميلاد</div><div id="modalBirthPlace" class="info-value">غير مسجل</div></div>
         </div>
-
-        <div class="bio-box">
-          <div class="info-label">نبذة قصيرة</div>
-          <div id="modalBio" class="info-value" style="font-weight: 400;">لا توجد نبذة مسجلة.</div>
-        </div>
-
+        <div class="bio-box"><div class="info-label">نبذة قصيرة</div><div id="modalBio" class="info-value" style="font-weight: 400;">لا توجد نبذة مسجلة.</div></div>
         <div class="actions" style="justify-content: flex-end;">
           <button id="modalEditBtn" class="btn-gold hidden" onclick="toggleModalEdit(true)">تعديل التفاصيل الكاملة</button>
         </div>
       </div>
-
       <form id="modalEditForm" class="edit-form hidden" onsubmit="saveMemberDetails(event)">
-        <label>الاسم</label>
-        <input id="editName" type="text" required />
-
-        <label>اللقب</label>
-        <input id="editNickname" type="text" placeholder="مثال: أبو فهد، حكيم اللابة" />
-
-        <label>القسم</label>
-        <select id="editGender">
-          <option value="ذكر">قسم الرجال</option>
-        </select>
-
-        <label>الفرع</label>
-        <input id="editBranch" type="text" placeholder="مثال: آل محمد" />
-
-        <label>الحالة</label>
-        <select id="editStatus">
-          <option value="حي">حي</option>
-          <option value="رحمهم الله">رحمهم الله</option>
-        </select>
-
-        <label>سنة الميلاد (اختياري)</label>
-        <input id="editBirthYear" type="text" placeholder="مثال: 1385هـ أو 1965" />
-
-        <label>مكان الميلاد (انولد بـ)</label>
-        <input id="editBirthPlace" type="text" placeholder="مثال: البكيرية" />
-
-        <label>نبذة قصيرة</label>
-        <textarea id="editBio" rows="3" placeholder="أدخل نبذة مختصرة عن الشخص..."></textarea>
-
+        <label>الاسم</label><input id="editName" type="text" required />
+        <label>اللقب</label><input id="editNickname" type="text" placeholder="مثال: أبو فهد، حكيم اللابة" />
+        <label>القسم</label><select id="editGender"><option value="ذكر">قسم الرجال</option></select>
+        <label>الفرع</label><input id="editBranch" type="text" placeholder="مثال: آل محمد" />
+        <label>الحالة</label><select id="editStatus"><option value="حي">حي</option><option value="رحمهم الله">رحمهم الله</option></select>
+        <label>سنة الميلاد (اختياري)</label><input id="editBirthYear" type="text" placeholder="مثال: 1385هـ أو 1965" />
+        <label>مكان الميلاد (انولد بـ)</label><input id="editBirthPlace" type="text" placeholder="مثال: البكيرية" />
+        <label>نبذة قصيرة</label><textarea id="editBio" rows="3" placeholder="أدخل نبذة مختصرة عن الشخص..."></textarea>
         <div class="actions" style="justify-content: flex-end; margin-top: 14px;">
           <button type="button" class="btn-dark" onclick="toggleModalEdit(false)">إلغاء</button>
           <button type="submit" class="btn-ok">حفظ التعديلات</button>
@@ -758,12 +586,12 @@
 
   <script>
     const DEV_PIN = "252";
-    const STORAGE_KEY = "shafaeel_platform_v13";
+    const STORAGE_KEY = "shafaeel_platform_v14";
     const SYNC_URL_KEY = "shafaeel_sync_url_v1";
 
     const defaultData = {
       session: null,
-      expandedIds: [1, 2, 3, 4, 12],
+      expandedIds: [1, 2],
       members: [
         { id: 1, parentId: null, name: "شعفول (الجد الجامع)", nickname: "مؤسس اللابة", gender: "ذكر", branch: "آل عامر", status: "رحمهم الله", birthYear: "", birthPlace: "", bio: "الجذر التأسيسي لشجرة الشعافيل." },
         { id: 2, parentId: 1, name: "محمد بن عامر الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "رحمهم الله", birthYear: "", birthPlace: "", bio: "" },
@@ -795,31 +623,9 @@
     let welcomeTimer = null;
     let undoStack = [];
 
-    const headerTilt = document.getElementById("headerTilt");
-    if (headerTilt) {
-      headerTilt.addEventListener("mousemove", (e) => {
-        const rect = headerTilt.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        headerTilt.style.transform = `rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateZ(8px)`;
-      });
-      headerTilt.addEventListener("mouseleave", () => {
-        headerTilt.style.transform = "rotateY(0deg) rotateX(0deg) translateZ(0px)";
-      });
-    }
-
-    function isAdmin() {
-      return Boolean(state.session && state.session.isAdmin === true);
-    }
-
-    function normalizeStatus(status) {
-      if (status === "رحمه الله" || status === "رحمهم الله") return "رحمهم الله";
-      return "حي";
-    }
-
-    function getSyncUrl() {
-      return (localStorage.getItem(SYNC_URL_KEY) || "").trim();
-    }
+    function isAdmin() { return Boolean(state.session && state.session.isAdmin === true); }
+    function normalizeStatus(status) { return (status === "رحمه الله" || status === "رحمهم الله") ? "رحمهم الله" : "حي"; }
+    function getSyncUrl() { return (localStorage.getItem(SYNC_URL_KEY) || "").trim(); }
 
     function sanitizeMembers(list) {
       if (!Array.isArray(list)) return structuredClone(defaultData.members);
@@ -844,11 +650,7 @@
     }
 
     function pushUndoSnapshot(label) {
-      undoStack.push({
-        label,
-        members: structuredClone(state.members),
-        expandedIds: structuredClone(state.expandedIds)
-      });
+      undoStack.push({ label, members: structuredClone(state.members), expandedIds: structuredClone(state.expandedIds) });
       if (undoStack.length > 20) undoStack.shift();
       syncUndoButton();
     }
@@ -858,7 +660,6 @@
       if (!btn) return;
       btn.classList.toggle("hidden", !isAdmin());
       btn.disabled = undoStack.length === 0;
-      btn.title = undoStack.length ? `تراجع عن: ${undoStack[undoStack.length - 1].label}` : "لا توجد خطوة للتراجع";
     }
 
     function undoLastAction() {
@@ -881,12 +682,7 @@
       const url = getSyncUrl();
       if (!url || !isAdmin()) return;
       try {
-        const payload = { expandedIds: state.expandedIds, members: state.members };
-        await fetch(url, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
+        await fetch(url, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ expandedIds: state.expandedIds, members: state.members }) });
         updateSyncStatus("تمت المزامنة مع الرابط المشترك.");
       } catch {
         updateSyncStatus("تعذر إرسال التحديث للرابط المشترك؛ التعديل محفوظ محلياً.");
@@ -895,10 +691,7 @@
 
     async function pullRemoteSnapshot() {
       const url = getSyncUrl();
-      if (!url) {
-        updateSyncStatus("النسخة تحت التجريب والحفظ الحالي محلي على هذا الجهاز.");
-        return;
-      }
+      if (!url) { updateSyncStatus("النسخة تحت التجريب والحفظ الحالي محلي على هذا الجهاز."); return; }
       try {
         const res = await fetch(url, { cache: "no-store" });
         if (!res.ok) throw new Error();
@@ -918,8 +711,7 @@
 
     function configureSyncEndpoint() {
       if (!isAdmin()) return;
-      const current = getSyncUrl();
-      const input = prompt("أدخل رابط تخزين JSON مشترك (اتركه فارغاً للإلغاء):", current);
+      const input = prompt("أدخل رابط تخزين JSON مشترك (اتركه فارغاً للإلغاء):", getSyncUrl());
       if (input === null) return;
       const trimmed = input.trim();
       if (trimmed) localStorage.setItem(SYNC_URL_KEY, trimmed);
@@ -934,20 +726,12 @@
 
     function renderStats() {
       const members = state.members.filter(m => m.gender !== "أنثى");
-      const total = members.length;
-      const alive = members.filter(m => normalizeStatus(m.status) === "حي").length;
-      const deceased = members.filter(m => normalizeStatus(m.status) === "رحمهم الله").length;
       const branchSet = new Set(members.map(m => (m.branch || "").trim()).filter(Boolean));
       const select = document.getElementById("branchFilter");
-      if (select) {
-        [...select.options].forEach(opt => {
-          if (opt.value !== "ALL") branchSet.add(opt.value);
-        });
-      }
-
-      document.getElementById("statTotal").textContent = total;
-      document.getElementById("statAlive").textContent = alive;
-      document.getElementById("statDeceased").textContent = deceased;
+      if (select) [...select.options].forEach(opt => { if (opt.value !== "ALL") branchSet.add(opt.value); });
+      document.getElementById("statTotal").textContent = members.length;
+      document.getElementById("statAlive").textContent = members.filter(m => normalizeStatus(m.status) === "حي").length;
+      document.getElementById("statDeceased").textContent = members.filter(m => normalizeStatus(m.status) === "رحمهم الله").length;
       document.getElementById("statBranches").textContent = branchSet.size;
     }
 
@@ -975,12 +759,7 @@
     function handleAdminLogin() {
       const pin = document.getElementById("loginPin").value.trim();
       const msgEl = document.getElementById("gateMsg");
-
-      if (pin !== DEV_PIN) {
-        msgEl.textContent = "الرقم السري للمطور غير صحيح.";
-        return;
-      }
-
+      if (pin !== DEV_PIN) { msgEl.textContent = "الرقم السري للمطور غير صحيح."; return; }
       state.session = { name: "عزام عبدالجبار الشعفولي", role: "المطور والمنشئ", isAdmin: true };
       document.getElementById("loginPin").value = "";
       msgEl.textContent = "";
@@ -1002,16 +781,12 @@
       const welcomeVisible = !document.getElementById("welcomeView").classList.contains("hidden");
       document.getElementById("gateView").classList.toggle("hidden", loggedIn || welcomeVisible);
       document.getElementById("appView").classList.toggle("hidden", !loggedIn || welcomeVisible);
-
       if (loggedIn && !welcomeVisible) {
         const admin = isAdmin();
         document.getElementById("sessionInfo").textContent = `${state.session.name} — ${state.session.role}`;
-
-        document.getElementById("syncNoticeBar").classList.toggle("hidden", !admin);
-        document.getElementById("exportBtn").classList.toggle("hidden", !admin);
-        document.getElementById("importBtn").classList.toggle("hidden", !admin);
-        document.getElementById("addBranchBtn").classList.toggle("hidden", !admin);
-        document.getElementById("addRootBtn").classList.toggle("hidden", !admin);
+        ["syncNoticeBar", "exportBtn", "importBtn", "addBranchBtn", "addRootBtn"].forEach(id => {
+          document.getElementById(id).classList.toggle("hidden", !admin);
+        });
         syncUndoButton();
         renderStats();
         renderTree();
@@ -1021,9 +796,7 @@
 
     function switchTab(tab) {
       document.querySelectorAll(".tab").forEach(el => el.classList.toggle("active", el.dataset.tab === tab));
-      ["tree", "history", "maker"].forEach(name => {
-        document.getElementById("tab-" + name).classList.toggle("hidden", name !== tab);
-      });
+      ["tree", "history", "maker"].forEach(name => document.getElementById("tab-" + name).classList.toggle("hidden", name !== tab));
     }
 
     function setSection(section) {
@@ -1032,15 +805,22 @@
       renderTree();
     }
 
-    function toggleExpand(id, event) {
-      if (event) event.stopPropagation();
-      const numId = Number(id);
+    function toggleNodeById(numId) {
       const set = new Set(state.expandedIds.map(Number));
-      if (set.has(numId)) set.delete(numId);
-      else set.add(numId);
+      const nowExpanded = !set.has(numId);
+      if (nowExpanded) set.add(numId); else set.delete(numId);
       state.expandedIds = [...set];
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      renderTree();
+
+      const arrow = document.querySelector(`.toggle-arrow[data-id="${numId}"]`);
+      const childrenBox = document.querySelector(`.tree-children[data-parent="${numId}"]`);
+      if (arrow) {
+        arrow.textContent = nowExpanded ? "▾" : "◂";
+        arrow.setAttribute("aria-expanded", String(nowExpanded));
+      }
+      if (childrenBox) {
+        childrenBox.classList.toggle("collapsed", !nowExpanded);
+      }
     }
 
     function setAllExpanded(expand) {
@@ -1053,17 +833,14 @@
       if (!isAdmin()) return;
       const member = state.members.find(m => m.id === id);
       if (!member) return;
-
       const siblings = state.members.filter(m => m.parentId === member.parentId && m.gender !== "أنثى");
       const pos = siblings.findIndex(m => m.id === id);
       if (pos <= 0) return;
-
       pushUndoSnapshot(`نقل ${member.name} للأعلى`);
       const prevSibling = siblings[pos - 1];
       const idxA = state.members.findIndex(m => m.id === member.id);
       const idxB = state.members.findIndex(m => m.id === prevSibling.id);
       [state.members[idxA], state.members[idxB]] = [state.members[idxB], state.members[idxA]];
-
       saveState();
       renderTree();
     }
@@ -1072,22 +849,18 @@
       const m = state.members.find(item => item.id === id);
       if (!m) return;
       activeModalMemberId = id;
-
       document.getElementById("modalName").textContent = m.name;
       document.getElementById("modalTitleBadge").textContent = m.nickname ? `اللقب: ${m.nickname}` : "بطاقة تعريف فرد";
       document.getElementById("modalNickname").textContent = m.nickname || "—";
       document.getElementById("modalGender").textContent = "قسم الرجال";
       document.getElementById("modalBranch").textContent = m.branch || "الشعافيل";
-
       const statusEl = document.getElementById("modalStatus");
       const statusText = normalizeStatus(m.status);
       statusEl.textContent = statusText;
       statusEl.className = "info-value " + (statusText === "رحمهم الله" ? "status-deceased" : "status-alive");
-
       document.getElementById("modalBirthYear").textContent = m.birthYear || "غير مسجلة";
       document.getElementById("modalBirthPlace").textContent = m.birthPlace ? `انولد بـ ${m.birthPlace}` : "غير مسجل";
       document.getElementById("modalBio").textContent = m.bio || "لا توجد نبذة مسجلة.";
-
       document.getElementById("modalEditBtn").classList.toggle("hidden", !isAdmin());
       toggleModalEdit(false);
       document.getElementById("memberModal").classList.remove("hidden");
@@ -1097,7 +870,6 @@
       if (editing && !isAdmin()) return;
       document.getElementById("modalViewMode").classList.toggle("hidden", editing);
       document.getElementById("modalEditForm").classList.toggle("hidden", !editing);
-
       if (editing && activeModalMemberId !== null) {
         const m = state.members.find(item => item.id === activeModalMemberId);
         if (!m) return;
@@ -1117,7 +889,6 @@
       if (!isAdmin() || activeModalMemberId === null) return;
       const m = state.members.find(item => item.id === activeModalMemberId);
       if (!m) return;
-
       pushUndoSnapshot(`تعديل بيانات ${m.name}`);
       m.name = document.getElementById("editName").value.trim() || m.name;
       m.nickname = document.getElementById("editNickname").value.trim();
@@ -1127,21 +898,14 @@
       m.birthYear = document.getElementById("editBirthYear").value.trim();
       m.birthPlace = document.getElementById("editBirthPlace").value.trim();
       m.bio = document.getElementById("editBio").value.trim();
-
       saveState();
       renderStats();
       renderTree();
       openMemberModal(m.id);
     }
 
-    function closeMemberModal() {
-      activeModalMemberId = null;
-      document.getElementById("memberModal").classList.add("hidden");
-    }
-
-    function closeModalOnBackdrop(e) {
-      if (e.target.id === "memberModal") closeMemberModal();
-    }
+    function closeMemberModal() { activeModalMemberId = null; document.getElementById("memberModal").classList.add("hidden"); }
+    function closeModalOnBackdrop(e) { if (e.target.id === "memberModal") closeMemberModal(); }
 
     function addBranch() {
       if (!isAdmin()) return;
@@ -1150,13 +914,11 @@
       const select = document.getElementById("branchFilter");
       if (![...select.options].some(o => o.value === branchName)) {
         const opt = document.createElement("option");
-        opt.value = branchName;
-        opt.textContent = branchName;
+        opt.value = branchName; opt.textContent = branchName;
         select.appendChild(opt);
       }
       select.value = branchName;
-      renderStats();
-      renderTree();
+      renderStats(); renderTree();
     }
 
     function addRoot() {
@@ -1166,15 +928,9 @@
       pushUndoSnapshot(`إضافة جذر ${name.trim()}`);
       const branch = document.getElementById("branchFilter").value;
       const id = Date.now();
-      state.members.push({
-        id, parentId: null, name: name.trim(),
-        nickname: "", gender: "ذكر", branch: branch === "ALL" ? "الشعافيل" : branch,
-        status: "حي", birthYear: "", birthPlace: "", bio: ""
-      });
+      state.members.push({ id, parentId: null, name: name.trim(), nickname: "", gender: "ذكر", branch: branch === "ALL" ? "الشعافيل" : branch, status: "حي", birthYear: "", birthPlace: "", bio: "" });
       state.expandedIds.push(id);
-      saveState();
-      renderStats();
-      renderTree();
+      saveState(); renderStats(); renderTree();
     }
 
     function addChild(parentId) {
@@ -1183,28 +939,16 @@
       if (!name) return;
       pushUndoSnapshot(`إضافة ${name.trim()}`);
       const parent = state.members.find(m => m.id === parentId);
-      state.members.push({
-        id: Date.now(), parentId, name: name.trim(),
-        nickname: "", gender: "ذكر", branch: parent ? parent.branch : "الشعافيل",
-        status: "حي", birthYear: "", birthPlace: "", bio: ""
-      });
+      state.members.push({ id: Date.now(), parentId, name: name.trim(), nickname: "", gender: "ذكر", branch: parent ? parent.branch : "الشعافيل", status: "حي", birthYear: "", birthPlace: "", bio: "" });
       if (!state.expandedIds.map(Number).includes(Number(parentId))) state.expandedIds.push(Number(parentId));
-      saveState();
-      renderStats();
-      renderTree();
+      saveState(); renderStats(); renderTree();
     }
 
     function collectDescendants(id) {
-      const ids = [];
-      const queue = [id];
+      const ids = [], queue = [id];
       while (queue.length) {
         const current = queue.shift();
-        state.members.forEach(m => {
-          if (m.parentId === current && !ids.includes(m.id)) {
-            ids.push(m.id);
-            queue.push(m.id);
-          }
-        });
+        state.members.forEach(m => { if (m.parentId === current && !ids.includes(m.id)) { ids.push(m.id); queue.push(m.id); } });
       }
       return ids;
     }
@@ -1213,55 +957,40 @@
       if (!isAdmin()) return;
       const target = state.members.find(m => m.id === id);
       if (!target) return;
-
       const descendants = collectDescendants(id);
       const warningText = descendants.length
         ? `تنبيه: حذف «${target.name}» سيحذف معه ${descendants.length} من الأبناء/الأحفاد التابعين له. هل أنت متأكد؟`
         : `هل أنت متأكد من حذف «${target.name}» من شجرة الشعافيل؟`;
-
       if (!confirm(warningText)) return;
-
       pushUndoSnapshot(`حذف ${target.name}`);
       const toRemove = new Set([id, ...descendants]);
       state.members = state.members.filter(m => !toRemove.has(m.id));
       if (toRemove.has(activeModalMemberId)) closeMemberModal();
-      saveState();
-      renderStats();
-      renderTree();
+      saveState(); renderStats(); renderTree();
     }
 
     function matchesFilters(member, q, branch) {
       if (member.gender === "أنثى") return false;
-      const matchText = !q
-        || member.name.toLowerCase().includes(q)
-        || (member.nickname || "").toLowerCase().includes(q)
-        || (member.branch || "").toLowerCase().includes(q)
-        || (member.birthPlace || "").toLowerCase().includes(q);
-      const matchBranch = branch === "ALL" || member.branch === branch;
-      const matchSection = currentSection === "ALL" || member.gender === currentSection;
-      return matchText && matchBranch && matchSection;
+      const matchText = !q || member.name.toLowerCase().includes(q) || (member.nickname || "").toLowerCase().includes(q) || (member.branch || "").toLowerCase().includes(q) || (member.birthPlace || "").toLowerCase().includes(q);
+      return matchText && (branch === "ALL" || member.branch === branch) && (currentSection === "ALL" || member.gender === currentSection);
     }
 
     function hasMatchingDescendant(memberId, q, branch) {
-      const children = state.members.filter(m => m.parentId === memberId && m.gender !== "أنثى");
-      return children.some(c => matchesFilters(c, q, branch) || hasMatchingDescendant(c.id, q, branch));
+      return state.members.filter(m => m.parentId === memberId && m.gender !== "أنثى").some(c => matchesFilters(c, q, branch) || hasMatchingDescendant(c.id, q, branch));
     }
 
     function renderNode(member, q, branch) {
       const allChildren = state.members.filter(m => m.parentId === member.id && m.gender !== "أنثى");
       const visibleChildren = allChildren.filter(c => matchesFilters(c, q, branch) || hasMatchingDescendant(c.id, q, branch));
-      const hasChildren = allChildren.length > 0 && visibleChildren.length > 0;
-      const expandedSet = new Set(state.expandedIds.map(Number));
-      const isExpanded = Boolean(q) || expandedSet.has(Number(member.id));
-
+      const hasChildren = visibleChildren.length > 0;
+      const isExpanded = Boolean(q) || state.expandedIds.map(Number).includes(Number(member.id));
       const siblings = state.members.filter(m => m.parentId === member.parentId && m.gender !== "أنثى");
       const canMoveUp = isAdmin() && siblings.findIndex(m => m.id === member.id) > 0;
-
       const status = normalizeStatus(member.status);
       const statusClass = status === "رحمهم الله" ? "status-deceased" : "status-alive";
 
-      const childrenHtml = hasChildren && isExpanded
-        ? `<div class="tree-children">${visibleChildren.map(c => renderNode(c, q, branch)).join("")}</div>`
+      const childrenHtml = hasChildren
+        ? `<div class="tree-children ${isExpanded ? "" : "collapsed"}" data-parent="${member.id}">${visibleChildren.map(c => renderNode(c, q, branch)).join("")}</div>`
         : "";
 
       return `
@@ -1269,10 +998,10 @@
           <div class="node-card">
             <div class="node-left">
               ${hasChildren
-                ? `<span class="toggle-arrow" role="button" tabindex="0" aria-expanded="${isExpanded}" title="${isExpanded ? "طي الذرية" : "فتح الذرية"}" onclick="toggleExpand(${member.id}, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleExpand(${member.id}, event);}">${isExpanded ? "▾" : "◂"}</span>`
+                ? `<button type="button" class="toggle-arrow" data-id="${member.id}" aria-expanded="${isExpanded}" title="${isExpanded ? "طي الذرية" : "فتح الذرية"}">${isExpanded ? "▾" : "◂"}</button>`
                 : `<span class="toggle-spacer"></span>`
               }
-              <button class="member-name-btn" onclick="openMemberModal(${member.id})">${member.name}</button>
+              <button type="button" class="member-name-btn" onclick="openMemberModal(${member.id})">${member.name}</button>
               <span class="badge">رجال</span>
               ${member.nickname ? `<span class="badge">${member.nickname}</span>` : ""}
               <span class="badge">${member.branch || "الشعافيل"}</span>
@@ -1282,10 +1011,10 @@
             </div>
             ${isAdmin() ? `
               <div class="actions">
-                ${canMoveUp ? `<button class="btn-dark btn-sm" title="رفع للأعلى" onclick="moveUp(${member.id})">↑ رفع</button>` : ""}
-                <button class="btn-gold btn-sm" onclick="addChild(${member.id})">+ ذرية</button>
-                <button class="btn-dark btn-sm" onclick="openMemberModal(${member.id})">تعديل</button>
-                <button class="btn-danger btn-sm" onclick="deleteMember(${member.id})">حذف</button>
+                ${canMoveUp ? `<button type="button" class="btn-dark btn-sm" onclick="moveUp(${member.id})">↑ رفع</button>` : ""}
+                <button type="button" class="btn-gold btn-sm" onclick="addChild(${member.id})">+ ذرية</button>
+                <button type="button" class="btn-dark btn-sm" onclick="openMemberModal(${member.id})">تعديل</button>
+                <button type="button" class="btn-danger btn-sm" onclick="deleteMember(${member.id})">حذف</button>
               </div>
             ` : ""}
           </div>
@@ -1298,26 +1027,27 @@
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const branch = document.getElementById("branchFilter").value;
       const container = document.getElementById("treeContainer");
-
       const roots = state.members.filter(m => m.parentId === null && m.gender !== "أنثى");
       const visibleRoots = roots.filter(r => matchesFilters(r, q, branch) || hasMatchingDescendant(r.id, q, branch));
-
-      if (!visibleRoots.length) {
-        container.innerHTML = `<p class="sub">لا توجد نتائج مطابقة في شجرة الشعافيل.</p>`;
-        return;
-      }
-
-      container.innerHTML = visibleRoots.map(r => renderNode(r, q, branch)).join("");
+      container.innerHTML = visibleRoots.length ? visibleRoots.map(r => renderNode(r, q, branch)).join("") : `<p class="sub">لا توجد نتائج مطابقة في شجرة الشعافيل.</p>`;
     }
+
+    const treeContainerEl = document.getElementById("treeContainer");
+    treeContainerEl.addEventListener("click", (e) => {
+      const arrow = e.target.closest(".toggle-arrow");
+      if (!arrow) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const id = Number(arrow.dataset.id);
+      if (!Number.isNaN(id)) toggleNodeById(id);
+    });
 
     function exportJSON() {
       if (!isAdmin()) return;
       const blob = new Blob([JSON.stringify({ expandedIds: state.expandedIds, members: state.members }, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = "al-shafaeel-backup.json";
-      a.click();
+      a.href = url; a.download = "al-shafaeel-backup.json"; a.click();
       URL.revokeObjectURL(url);
     }
 
@@ -1333,12 +1063,8 @@
           pushUndoSnapshot("استيراد ملف JSON");
           state.members = sanitizeMembers(parsed.members);
           if (Array.isArray(parsed.expandedIds)) state.expandedIds = parsed.expandedIds.map(Number);
-          saveState();
-          renderStats();
-          renderTree();
-        } catch {
-          alert("ملف JSON غير صالح.");
-        }
+          saveState(); renderStats(); renderTree();
+        } catch { alert("ملف JSON غير صالح."); }
       };
       reader.readAsText(file);
       event.target.value = "";
