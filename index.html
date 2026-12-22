@@ -302,19 +302,26 @@
     .node-left { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 
     .toggle-arrow {
-      width: 32px;
-      height: 32px;
-      padding: 0;
+      width: 34px;
+      height: 34px;
       display: inline-grid;
       place-items: center;
       border-radius: 10px;
+      border: 1px solid var(--border);
       background: #071911;
       color: var(--gold-bright);
-      font-size: 13px;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
       box-shadow: 0 4px 0 #030c08;
+      transition: transform 0.14s ease, border-color 0.14s ease;
     }
+    .toggle-arrow:hover { border-color: var(--gold-bright); transform: scale(1.06); }
+    .toggle-arrow:active { transform: translateY(2px); }
 
-    .toggle-spacer { width: 32px; display: inline-block; }
+    .toggle-spacer { width: 34px; display: inline-block; }
 
     .member-name-btn {
       background: none;
@@ -346,7 +353,6 @@
 
     .sub { color: var(--muted); font-size: 13px; }
 
-    /* بوابة الدخول */
     .gate-box {
       max-width: 440px;
       margin: 44px auto;
@@ -389,11 +395,7 @@
       margin-bottom: 8px;
     }
 
-    .dev-row {
-      display: flex;
-      gap: 8px;
-      align-items: stretch;
-    }
+    .dev-row { display: flex; gap: 8px; align-items: stretch; }
 
     .dev-row input {
       flex: 1;
@@ -591,7 +593,7 @@
         <div id="statAlive" class="stat-value">0</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">رحمه الله</div>
+        <div class="stat-label">رحمهم الله</div>
         <div id="statDeceased" class="stat-value">0</div>
       </div>
       <div class="stat-card">
@@ -661,7 +663,7 @@
       </p>
 
       <div class="signature">
-        <span><strong>عزام عبدالجبار القحطاني</strong></span>
+        <span><strong>عزام عبدالجبار الشعفولي</strong></span>
         <span>سنة إنشاء الموقع: <strong>2026</strong> — نسخة تجريبية</span>
       </div>
     </div>
@@ -734,7 +736,7 @@
         <label>الحالة</label>
         <select id="editStatus">
           <option value="حي">حي</option>
-          <option value="رحمه الله">رحمه الله</option>
+          <option value="رحمهم الله">رحمهم الله</option>
         </select>
 
         <label>سنة الميلاد (اختياري)</label>
@@ -756,21 +758,34 @@
 
   <script>
     const DEV_PIN = "252";
-    const STORAGE_KEY = "shafaeel_platform_v11";
+    const STORAGE_KEY = "shafaeel_platform_v13";
     const SYNC_URL_KEY = "shafaeel_sync_url_v1";
 
     const defaultData = {
       session: null,
-      expandedIds: [1, 2],
+      expandedIds: [1, 2, 3, 4, 12],
       members: [
-        { id: 1, parentId: null, name: "شعفول (الجد الجامع)", nickname: "مؤسس اللابة", gender: "ذكر", branch: "آل عامر", status: "رحمه الله", birthYear: "", birthPlace: "", bio: "الجذر التأسيسي لشجرة الشعافيل." },
-        { id: 2, parentId: 1, name: "محمد عامر الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "رحمه الله", birthYear: "", birthPlace: "", bio: "" },
+        { id: 1, parentId: null, name: "شعفول (الجد الجامع)", nickname: "مؤسس اللابة", gender: "ذكر", branch: "آل عامر", status: "رحمهم الله", birthYear: "", birthPlace: "", bio: "الجذر التأسيسي لشجرة الشعافيل." },
+        { id: 2, parentId: 1, name: "محمد بن عامر الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "رحمهم الله", birthYear: "", birthPlace: "", bio: "" },
 
-        { id: 101, parentId: 2, name: "عامر محمد الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
-        { id: 102, parentId: 2, name: "ناصر محمد الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
-        { id: 103, parentId: 2, name: "عبدالعزيز محمد الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
-        { id: 104, parentId: 2, name: "عبدالجبار محمد الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
-        { id: 105, parentId: 2, name: "مبارك محمد الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" }
+        { id: 3, parentId: 2, name: "عامر بن محمد الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
+        { id: 4, parentId: 3, name: "محمد بن عامر الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
+        { id: 5, parentId: 4, name: "عامر بن محمد بن عامر الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
+        { id: 6, parentId: 4, name: "فهد بن محمد بن عامر الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
+        { id: 7, parentId: 3, name: "زيد بن عامر الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
+
+        { id: 8, parentId: 2, name: "فهيد بن محمد الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
+        { id: 9, parentId: 2, name: "نواف بن محمد الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
+        { id: 10, parentId: 2, name: "ناصر بن محمد الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
+
+        { id: 11, parentId: 2, name: "عبدالعزيز بن محمد الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
+        { id: 1101, parentId: 11, name: "محمد بن عبدالعزيز الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
+        { id: 1102, parentId: 11, name: "يزن بن عبدالعزيز الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
+        { id: 1103, parentId: 11, name: "اوس بن عبدالعزيز الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
+
+        { id: 12, parentId: 2, name: "عبدالجبار بن محمد الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
+        { id: 1201, parentId: 12, name: "عزام بن عبدالجبار الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
+        { id: 1202, parentId: 12, name: "نايف بن عبدالجبار الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" }
       ]
     };
 
@@ -797,6 +812,11 @@
       return Boolean(state.session && state.session.isAdmin === true);
     }
 
+    function normalizeStatus(status) {
+      if (status === "رحمه الله" || status === "رحمهم الله") return "رحمهم الله";
+      return "حي";
+    }
+
     function getSyncUrl() {
       return (localStorage.getItem(SYNC_URL_KEY) || "").trim();
     }
@@ -815,6 +835,7 @@
         return {
           ...defaultData,
           ...parsed,
+          expandedIds: Array.isArray(parsed.expandedIds) ? parsed.expandedIds.map(Number) : structuredClone(defaultData.expandedIds),
           members: sanitizeMembers(parsed.members)
         };
       } catch {
@@ -844,7 +865,7 @@
       if (!isAdmin() || !undoStack.length) return;
       const prev = undoStack.pop();
       state.members = prev.members;
-      state.expandedIds = prev.expandedIds;
+      state.expandedIds = prev.expandedIds.map(Number);
       saveState();
       renderStats();
       renderTree();
@@ -884,7 +905,7 @@
         const remote = await res.json();
         if (Array.isArray(remote.members)) {
           state.members = sanitizeMembers(remote.members);
-          if (Array.isArray(remote.expandedIds)) state.expandedIds = remote.expandedIds;
+          if (Array.isArray(remote.expandedIds)) state.expandedIds = remote.expandedIds.map(Number);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           renderStats();
           renderTree();
@@ -914,8 +935,8 @@
     function renderStats() {
       const members = state.members.filter(m => m.gender !== "أنثى");
       const total = members.length;
-      const alive = members.filter(m => (m.status || "حي") !== "رحمه الله").length;
-      const deceased = members.filter(m => m.status === "رحمه الله").length;
+      const alive = members.filter(m => normalizeStatus(m.status) === "حي").length;
+      const deceased = members.filter(m => normalizeStatus(m.status) === "رحمهم الله").length;
       const branchSet = new Set(members.map(m => (m.branch || "").trim()).filter(Boolean));
       const select = document.getElementById("branchFilter");
       if (select) {
@@ -960,7 +981,7 @@
         return;
       }
 
-      state.session = { name: "عزام عبدالجبار القحطاني", role: "المطور والمنشئ", isAdmin: true };
+      state.session = { name: "عزام عبدالجبار الشعفولي", role: "المطور والمنشئ", isAdmin: true };
       document.getElementById("loginPin").value = "";
       msgEl.textContent = "";
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1011,16 +1032,19 @@
       renderTree();
     }
 
-    function toggleExpand(id) {
-      const idx = state.expandedIds.indexOf(id);
-      if (idx >= 0) state.expandedIds.splice(idx, 1);
-      else state.expandedIds.push(id);
+    function toggleExpand(id, event) {
+      if (event) event.stopPropagation();
+      const numId = Number(id);
+      const set = new Set(state.expandedIds.map(Number));
+      if (set.has(numId)) set.delete(numId);
+      else set.add(numId);
+      state.expandedIds = [...set];
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderTree();
     }
 
     function setAllExpanded(expand) {
-      state.expandedIds = expand ? state.members.map(m => m.id) : [];
+      state.expandedIds = expand ? state.members.map(m => Number(m.id)) : [];
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderTree();
     }
@@ -1056,9 +1080,9 @@
       document.getElementById("modalBranch").textContent = m.branch || "الشعافيل";
 
       const statusEl = document.getElementById("modalStatus");
-      const statusText = m.status || "حي";
+      const statusText = normalizeStatus(m.status);
       statusEl.textContent = statusText;
-      statusEl.className = "info-value " + (statusText === "رحمه الله" ? "status-deceased" : "status-alive");
+      statusEl.className = "info-value " + (statusText === "رحمهم الله" ? "status-deceased" : "status-alive");
 
       document.getElementById("modalBirthYear").textContent = m.birthYear || "غير مسجلة";
       document.getElementById("modalBirthPlace").textContent = m.birthPlace ? `انولد بـ ${m.birthPlace}` : "غير مسجل";
@@ -1081,7 +1105,7 @@
         document.getElementById("editNickname").value = m.nickname || "";
         document.getElementById("editGender").value = "ذكر";
         document.getElementById("editBranch").value = m.branch || "الشعافيل";
-        document.getElementById("editStatus").value = m.status || "حي";
+        document.getElementById("editStatus").value = normalizeStatus(m.status);
         document.getElementById("editBirthYear").value = m.birthYear || "";
         document.getElementById("editBirthPlace").value = m.birthPlace || "";
         document.getElementById("editBio").value = m.bio || "";
@@ -1099,7 +1123,7 @@
       m.nickname = document.getElementById("editNickname").value.trim();
       m.gender = "ذكر";
       m.branch = document.getElementById("editBranch").value.trim() || "الشعافيل";
-      m.status = document.getElementById("editStatus").value;
+      m.status = normalizeStatus(document.getElementById("editStatus").value);
       m.birthYear = document.getElementById("editBirthYear").value.trim();
       m.birthPlace = document.getElementById("editBirthPlace").value.trim();
       m.bio = document.getElementById("editBio").value.trim();
@@ -1164,7 +1188,7 @@
         nickname: "", gender: "ذكر", branch: parent ? parent.branch : "الشعافيل",
         status: "حي", birthYear: "", birthPlace: "", bio: ""
       });
-      if (!state.expandedIds.includes(parentId)) state.expandedIds.push(parentId);
+      if (!state.expandedIds.map(Number).includes(Number(parentId))) state.expandedIds.push(Number(parentId));
       saveState();
       renderStats();
       renderTree();
@@ -1224,16 +1248,17 @@
     }
 
     function renderNode(member, q, branch) {
-      const children = state.members.filter(m => m.parentId === member.id && m.gender !== "أنثى");
-      const visibleChildren = children.filter(c => matchesFilters(c, q, branch) || hasMatchingDescendant(c.id, q, branch));
-      const hasChildren = visibleChildren.length > 0;
-      const isExpanded = Boolean(q) || state.expandedIds.includes(member.id);
+      const allChildren = state.members.filter(m => m.parentId === member.id && m.gender !== "أنثى");
+      const visibleChildren = allChildren.filter(c => matchesFilters(c, q, branch) || hasMatchingDescendant(c.id, q, branch));
+      const hasChildren = allChildren.length > 0 && visibleChildren.length > 0;
+      const expandedSet = new Set(state.expandedIds.map(Number));
+      const isExpanded = Boolean(q) || expandedSet.has(Number(member.id));
 
       const siblings = state.members.filter(m => m.parentId === member.parentId && m.gender !== "أنثى");
       const canMoveUp = isAdmin() && siblings.findIndex(m => m.id === member.id) > 0;
 
-      const status = member.status || "حي";
-      const statusClass = status === "رحمه الله" ? "status-deceased" : "status-alive";
+      const status = normalizeStatus(member.status);
+      const statusClass = status === "رحمهم الله" ? "status-deceased" : "status-alive";
 
       const childrenHtml = hasChildren && isExpanded
         ? `<div class="tree-children">${visibleChildren.map(c => renderNode(c, q, branch)).join("")}</div>`
@@ -1244,7 +1269,7 @@
           <div class="node-card">
             <div class="node-left">
               ${hasChildren
-                ? `<button class="toggle-arrow" title="${isExpanded ? "طي الذرية" : "فتح الذرية"}" onclick="toggleExpand(${member.id})">${isExpanded ? "▾" : "◂"}</button>`
+                ? `<span class="toggle-arrow" role="button" tabindex="0" aria-expanded="${isExpanded}" title="${isExpanded ? "طي الذرية" : "فتح الذرية"}" onclick="toggleExpand(${member.id}, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleExpand(${member.id}, event);}">${isExpanded ? "▾" : "◂"}</span>`
                 : `<span class="toggle-spacer"></span>`
               }
               <button class="member-name-btn" onclick="openMemberModal(${member.id})">${member.name}</button>
@@ -1307,7 +1332,7 @@
           if (!Array.isArray(parsed.members)) throw new Error();
           pushUndoSnapshot("استيراد ملف JSON");
           state.members = sanitizeMembers(parsed.members);
-          if (Array.isArray(parsed.expandedIds)) state.expandedIds = parsed.expandedIds;
+          if (Array.isArray(parsed.expandedIds)) state.expandedIds = parsed.expandedIds.map(Number);
           saveState();
           renderStats();
           renderTree();
