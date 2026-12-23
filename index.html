@@ -185,13 +185,9 @@
 
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
       margin: 16px 0;
-    }
-
-    @media (max-width: 760px) {
-      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     .stat-card {
@@ -249,18 +245,11 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 10px;
       margin-bottom: 16px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
-    }
-
-    .section-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pill.active {
-      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
-      color: #081c13;
-      box-shadow: 0 4px 0 #8a6410;
     }
 
     .tree-branch { margin-top: 10px; }
@@ -335,9 +324,6 @@
       box-shadow: 0 3px 8px rgba(0,0,0,0.25);
     }
 
-    .status-alive { background: rgba(37, 135, 95, 0.28); color: #96ecc3; border-color: rgba(150, 236, 195, 0.4); }
-    .status-deceased { background: rgba(194, 59, 48, 0.25); color: #f7bcb6; border-color: rgba(247, 188, 182, 0.4); }
-
     .sub { color: var(--muted); font-size: 13px; }
 
     .gate-box {
@@ -377,26 +363,28 @@
 
     .welcome-text { color: var(--gold-bright); font-size: 25px; font-weight: 900; line-height: 1.8; margin: 14px 0 12px; }
 
-    .verse-box {
+    .dua-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-right: 5px solid var(--gold);
       border-radius: 16px;
-      padding: 16px 18px;
+      padding: 18px 20px;
       margin: 14px 0;
       line-height: 2;
       color: var(--gold-bright);
       font-weight: 700;
     }
 
-    .signature {
+    .signature-card {
       margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       color: var(--muted);
       font-size: 14px;
     }
@@ -430,7 +418,7 @@
 
   <div class="beta-ribbon">
     <span class="beta-tag">تحت التجريب</span>
-    <span>منصة الشعافيل قيد التطوير والتحديث المستمر — قد تتغير بعض التفاصيل أو الأسماء أثناء الاختبار.</span>
+    <span>منصة الشعافيل قيد التطوير والتحديث المستمر — فرع آل عامر مفعّل وفرع آل مبارك قيد الإنشاء.</span>
   </div>
 
   <div id="gateView" class="gate-box">
@@ -481,15 +469,13 @@
 
     <div class="stats-grid">
       <div class="stat-card"><div class="stat-label">الأسماء المسجلة</div><div id="statTotal" class="stat-value">0</div></div>
-      <div class="stat-card"><div class="stat-label">الأحياء</div><div id="statAlive" class="stat-value">0</div></div>
-      <div class="stat-card"><div class="stat-label">رحمهم الله</div><div id="statDeceased" class="stat-value">0</div></div>
-      <div class="stat-card"><div class="stat-label">الفروع</div><div id="statBranches" class="stat-value">0</div></div>
+      <div class="stat-card"><div class="stat-label">عدد الفروع</div><div id="statBranches" class="stat-value">0</div></div>
     </div>
 
     <div class="tabs">
       <button class="tab btn-dark active" data-tab="tree" onclick="switchTab('tree')">شجرة الشعافيل</button>
       <button class="tab btn-dark" data-tab="history" onclick="switchTab('history')">تاريخ الشعافيل</button>
-      <button class="tab btn-dark" data-tab="maker" onclick="switchTab('maker')">كلمة الصانع</button>
+      <button class="tab btn-dark" data-tab="maker" onclick="switchTab('maker')">كلمة المطور</button>
     </div>
 
     <div id="tab-tree" class="panel">
@@ -501,19 +487,15 @@
       <div class="toolbar">
         <input id="searchInput" type="text" placeholder="ابحث عن اسم أو لقب أو مكان ميلاد في شجرة الشعافيل..." oninput="renderTree()" />
         <select id="branchFilter" onchange="renderTree()">
-          <option value="ALL">كل فروع الشعافيل</option>
-          <option value="آل محمد">آل محمد</option>
-          <option value="آل عامر">آل عامر</option>
+          <option id="optAllBranches" value="ALL">كل الفروع</option>
+          <option id="optAlAmer" value="آل عامر">آل عامر</option>
+          <option id="optAlMubarak" value="آل مبارك">آل مبارك (قيد الإنشاء)</option>
         </select>
         <button id="addBranchBtn" class="btn-gold hidden" onclick="addBranch()">+ إضافة فرع جديد</button>
         <button id="addRootBtn" class="btn-gold hidden" onclick="addRoot()">+ إضافة جد / جذر</button>
       </div>
 
       <div class="section-bar">
-        <div class="section-pills">
-          <button class="pill btn-dark active" data-section="ALL" onclick="setSection('ALL')">الكل</button>
-          <button class="pill btn-dark" data-section="ذكر" onclick="setSection('ذكر')">قسم الرجال</button>
-        </div>
         <div class="actions">
           <button class="btn-dark btn-sm" onclick="setAllExpanded(true)">فتح الكل</button>
           <button class="btn-dark btn-sm" onclick="setAllExpanded(false)">طي الكل</button>
@@ -525,21 +507,23 @@
 
     <div id="tab-history" class="panel hidden">
       <h2 style="color: var(--gold-bright); margin-top: 0;">تاريخ الشعافيل</h2>
-      <p>تُعدّ منصة <strong>الشعافيل</strong> مرجعاً جامعاً لحفظ التسلسل النسبي وتوثيق الفروع والأجيال بأسلوب منظم يحفظ الموروث العائلي للأبناء والأحفاد. (البيانات المعروضة حالياً ضمن مرحلة التجريب).</p>
+      <p>تُعدّ منصة <strong>الشعافيل</strong> مرجعاً جامعاً لحفظ التسلسل النسبي وتوثيق الفروع والأجيال بأسلوب منظم يحفظ الموروث العائلي للأبناء والأحفاد. فرع <strong>آل عامر</strong> مفعّل، وفرع <strong>آل مبارك</strong> قيد الإنشاء.</p>
     </div>
 
     <div id="tab-maker" class="panel hidden">
-      <h2 style="color: var(--gold-bright); margin-top: 0;">كلمة الصانع</h2>
-      <div class="verse-box">
-        يا لابة الشعافيل أهل الطيب والشان<br />
-        عزٍّ توارثته البطون وتليده<br />
-        مجدٍ على وضح النقا ثابت أركان<br />
-        في كل موقف طيبهم ينفخر بيده
+      <h2 style="color: var(--gold-bright); margin-top: 0;">كلمة المطور</h2>
+      <div class="dua-box">
+        اللهم اجمع شمل الشعافيل ولا تفرّقهم، وأدِم بينهم المودّة والوفاء والستر، واحفظ كبارهم وبارك في ذريتهم، واجعل هذا العمل شاهداً على الترابط وصلة الرحم، واغفر لوالدينا وأموات المسلمين أجمعين.
       </div>
-      <p style="line-height: 1.9;">اللهم اجمع شمل الشعافيل ولا تفرّقهم، وأدِم بينهم المودّة والوفاء والستر، واحفظ كبارهم وبارك في ذريتهم، واجعل هذا العمل شاهداً على الترابط وصلة الرحم.</p>
-      <div class="signature">
-        <span><strong>عزام عبدالجبار الشعفولي</strong></span>
-        <span>سنة إنشاء الموقع: <strong>2026</strong> — نسخة تجريبية</span>
+      <div class="signature-card">
+        <div>
+          <div style="color: var(--gold-bright); font-weight: 800;">توقيع المطور: عزام بن عبدالجبار الشعفولي</div>
+          <div class="sub">منصة الشعافيل — إدارة وتطوير شجرة العائلة</div>
+        </div>
+        <div style="text-align: left;">
+          <div>سنة الإنشاء: <strong>2026</strong></div>
+          <div class="sub">الحالة: نسخة تجريبية</div>
+        </div>
       </div>
     </div>
   </div>
@@ -556,9 +540,7 @@
       <div id="modalViewMode">
         <div class="info-grid">
           <div class="info-box"><div class="info-label">اللقب</div><div id="modalNickname" class="info-value">—</div></div>
-          <div class="info-box"><div class="info-label">القسم</div><div id="modalGender" class="info-value">—</div></div>
           <div class="info-box"><div class="info-label">الفرع</div><div id="modalBranch" class="info-value">—</div></div>
-          <div class="info-box"><div class="info-label">الحالة</div><div id="modalStatus" class="info-value">—</div></div>
           <div class="info-box"><div class="info-label">سنة الميلاد</div><div id="modalBirthYear" class="info-value">غير مسجلة</div></div>
           <div class="info-box"><div class="info-label">مكان الميلاد</div><div id="modalBirthPlace" class="info-value">غير مسجل</div></div>
         </div>
@@ -569,10 +551,8 @@
       </div>
       <form id="modalEditForm" class="edit-form hidden" onsubmit="saveMemberDetails(event)">
         <label>الاسم</label><input id="editName" type="text" required />
-        <label>اللقب</label><input id="editNickname" type="text" placeholder="مثال: أبو فهد، حكيم اللابة" />
-        <label>القسم</label><select id="editGender"><option value="ذكر">قسم الرجال</option></select>
-        <label>الفرع</label><input id="editBranch" type="text" placeholder="مثال: آل محمد" />
-        <label>الحالة</label><select id="editStatus"><option value="حي">حي</option><option value="رحمهم الله">رحمهم الله</option></select>
+        <label>اللقب</label><input id="editNickname" type="text" placeholder="مثال: أبو فهد" />
+        <label>الفرع</label><input id="editBranch" type="text" placeholder="مثال: آل عامر" />
         <label>سنة الميلاد (اختياري)</label><input id="editBirthYear" type="text" placeholder="مثال: 1385هـ أو 1965" />
         <label>مكان الميلاد (انولد بـ)</label><input id="editBirthPlace" type="text" placeholder="مثال: البكيرية" />
         <label>نبذة قصيرة</label><textarea id="editBio" rows="3" placeholder="أدخل نبذة مختصرة عن الشخص..."></textarea>
@@ -586,53 +566,62 @@
 
   <script>
     const DEV_PIN = "252";
-    const STORAGE_KEY = "shafaeel_platform_v17";
+    const STORAGE_KEY = "shafaeel_platform_v20";
     const SYNC_URL_KEY = "shafaeel_sync_url_v1";
 
     const defaultData = {
       session: null,
-      expandedIds: [1, 2],
+      expandedIds: [1, 2, 3, 301, 4, 402, 5, 6],
+      branchesMeta: {
+        "آل عامر": { status: "active" },
+        "آل مبارك": { status: "pending" }
+      },
       members: [
-        { id: 1, parentId: null, name: "شعفول (الجد الجامع)", nickname: "مؤسس اللابة", gender: "ذكر", branch: "آل عامر", status: "رحمهم الله", birthYear: "", birthPlace: "", bio: "الجذر التأسيسي لشجرة الشعافيل." },
-        { id: 2, parentId: 1, name: "محمد بن عامر الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "رحمهم الله", birthYear: "", birthPlace: "", bio: "" },
+        { id: 1, parentId: null, name: "عامر بن عبدالجبار الشعفولي", nickname: "", branch: "آل عامر", birthYear: "", birthPlace: "", bio: "" },
 
-        { id: 3, parentId: 2, name: "عامر بن محمد الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
-        { id: 301, parentId: 3, name: "محمد بن عامر الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
-        { id: 30101, parentId: 301, name: "عامر بن محمد بن عامر الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
-        { id: 30102, parentId: 301, name: "فهد بن محمد بن عامر الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
-        { id: 302, parentId: 3, name: "زيد بن عامر الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
-        { id: 303, parentId: 3, name: "فهيد بن عامر الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
-        { id: 304, parentId: 3, name: "نواف بن عامر الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
+        // محمد بن عامر بن عبدالجبار الشعفولي
+        { id: 2, parentId: 1, name: "محمد بن عامر بن عبدالجبار الشعفولي", nickname: "", branch: "آل عامر", birthYear: "", birthPlace: "", bio: "" },
+        { id: 3, parentId: 2, name: "عامر بن محمد بن عامر الشعفولي", nickname: "", branch: "آل عامر", birthYear: "", birthPlace: "", bio: "" },
+        { id: 301, parentId: 3, name: "محمد بن عامر بن محمد الشعفولي", nickname: "", branch: "آل عامر", birthYear: "", birthPlace: "", bio: "" },
 
-        { id: 4, parentId: 2, name: "ناصر بن محمد الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
+        // ضافر بن عامر بن عبدالجبار الشعفولي
+        { id: 4, parentId: 1, name: "ضافر بن عامر بن عبدالجبار الشعفولي", nickname: "", branch: "آل عامر", birthYear: "", birthPlace: "", bio: "" },
+        { id: 401, parentId: 4, name: "فهد بن ضافر بن عامر الشعفولي", nickname: "", branch: "آل عامر", birthYear: "", birthPlace: "", bio: "" },
+        { id: 402, parentId: 4, name: "محمد بن ضافر بن عامر الشعفولي", nickname: "", branch: "آل عامر", birthYear: "", birthPlace: "", bio: "" },
+        { id: 40201, parentId: 402, name: "أنس بن محمد بن ضافر الشعفولي", nickname: "", branch: "آل عامر", birthYear: "", birthPlace: "", bio: "" },
+        { id: 403, parentId: 4, name: "عبدالله بن ضافر بن عامر الشعفولي", nickname: "", branch: "آل عامر", birthYear: "", birthPlace: "", bio: "" },
+        { id: 404, parentId: 4, name: "عامر بن ضافر بن عامر الشعفولي", nickname: "", branch: "آل عامر", birthYear: "", birthPlace: "", bio: "" },
 
-        { id: 5, parentId: 2, name: "عبدالعزيز بن محمد الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
-        { id: 501, parentId: 5, name: "محمد بن عبدالعزيز الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
-        { id: 502, parentId: 5, name: "يزن بن عبدالعزيز الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
-        { id: 503, parentId: 5, name: "أوس بن عبدالعزيز الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
+        // فهاد بن عامر بن عبدالجبار الشعفولي
+        { id: 5, parentId: 1, name: "فهاد بن عامر بن عبدالجبار الشعفولي", nickname: "", branch: "آل عامر", birthYear: "", birthPlace: "", bio: "" },
+        { id: 501, parentId: 5, name: "عامر بن فهاد بن عامر الشعفولي", nickname: "", branch: "آل عامر", birthYear: "", birthPlace: "", bio: "" },
+        { id: 50101, parentId: 501, name: "شافي بن عامر بن فهاد الشعفولي", nickname: "", branch: "آل عامر", birthYear: "", birthPlace: "", bio: "" },
 
-        { id: 6, parentId: 2, name: "عبدالجبار بن محمد الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
-        { id: 601, parentId: 6, name: "عزام بن عبدالجبار الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
-        { id: 602, parentId: 6, name: "نايف بن عبدالجبار الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" },
-
-        { id: 7, parentId: 2, name: "مبارك بن محمد الشعفولي", nickname: "", gender: "ذكر", branch: "آل محمد", status: "حي", birthYear: "", birthPlace: "", bio: "" }
+        // مبارك بن عامر بن عبدالجبار الشعفولي
+        { id: 6, parentId: 1, name: "مبارك بن عامر بن عبدالجبار الشعفولي", nickname: "", branch: "آل عامر", birthYear: "", birthPlace: "", bio: "" },
+        { id: 601, parentId: 6, name: "خالد بن مبارك بن عامر الشعفولي", nickname: "", branch: "آل عامر", birthYear: "", birthPlace: "", bio: "" },
+        { id: 602, parentId: 6, name: "بدر بن مبارك بن عامر الشعفولي", nickname: "", branch: "آل عامر", birthYear: "", birthPlace: "", bio: "" },
+        { id: 603, parentId: 6, name: "يزيد بن مبارك بن عامر الشعفولي", nickname: "", branch: "آل عامر", birthYear: "", birthPlace: "", bio: "" },
+        { id: 604, parentId: 6, name: "إبراهيم بن مبارك بن عامر الشعفولي", nickname: "", branch: "آل عامر", birthYear: "", birthPlace: "", bio: "" }
       ]
     };
 
     let state = loadState();
-    let currentSection = "ALL";
     let activeModalMemberId = null;
     let welcomeTimer = null;
     let undoStack = [];
 
     function isAdmin() { return Boolean(state.session && state.session.isAdmin === true); }
-    function normalizeStatus(status) { return (status === "رحمه الله" || status === "رحمهم الله") ? "رحمهم الله" : "حي"; }
     function getSyncUrl() { return (localStorage.getItem(SYNC_URL_KEY) || "").trim(); }
 
     function sanitizeMembers(list) {
       if (!Array.isArray(list)) return structuredClone(defaultData.members);
-      const maleMembers = list.filter(m => m && m.gender !== "أنثى");
-      return maleMembers.length ? maleMembers : structuredClone(defaultData.members);
+      const cleaned = list.filter(Boolean).map(m => {
+        const copy = { ...m };
+        delete copy.gender;
+        return copy;
+      });
+      return cleaned.length ? cleaned : structuredClone(defaultData.members);
     }
 
     function loadState() {
@@ -643,6 +632,7 @@
         return {
           ...defaultData,
           ...parsed,
+          branchesMeta: { ...defaultData.branchesMeta, ...(parsed.branchesMeta || {}) },
           expandedIds: Array.isArray(parsed.expandedIds) ? parsed.expandedIds.map(Number) : structuredClone(defaultData.expandedIds),
           members: sanitizeMembers(parsed.members)
         };
@@ -727,14 +717,22 @@
     }
 
     function renderStats() {
-      const members = state.members.filter(m => m.gender !== "أنثى");
-      const branchSet = new Set(members.map(m => (m.branch || "").trim()).filter(Boolean));
-      const select = document.getElementById("branchFilter");
-      if (select) [...select.options].forEach(opt => { if (opt.value !== "ALL") branchSet.add(opt.value); });
+      const members = state.members;
+      const branchNames = new Set(["آل عامر", "آل مبارك"]);
+      members.forEach(m => { if ((m.branch || "").trim()) branchNames.add(m.branch.trim()); });
+
+      const amerCount = members.filter(m => (m.branch || "").trim() === "آل عامر").length;
+      const mubarakCount = members.filter(m => (m.branch || "").trim() === "آل مبارك").length;
+
+      const optAll = document.getElementById("optAllBranches");
+      const optAmer = document.getElementById("optAlAmer");
+      const optMubarak = document.getElementById("optAlMubarak");
+      if (optAll) optAll.textContent = `كل الفروع (${members.length})`;
+      if (optAmer) optAmer.textContent = `آل عامر (${amerCount})`;
+      if (optMubarak) optMubarak.textContent = `آل مبارك — قيد الإنشاء (${mubarakCount})`;
+
       document.getElementById("statTotal").textContent = members.length;
-      document.getElementById("statAlive").textContent = members.filter(m => normalizeStatus(m.status) === "حي").length;
-      document.getElementById("statDeceased").textContent = members.filter(m => normalizeStatus(m.status) === "رحمهم الله").length;
-      document.getElementById("statBranches").textContent = branchSet.size;
+      document.getElementById("statBranches").textContent = branchNames.size;
     }
 
     function showWelcomeThenApp() {
@@ -762,7 +760,7 @@
       const pin = document.getElementById("loginPin").value.trim();
       const msgEl = document.getElementById("gateMsg");
       if (pin !== DEV_PIN) { msgEl.textContent = "الرقم السري للمطور غير صحيح."; return; }
-      state.session = { name: "عزام عبدالجبار الشعفولي", role: "المطور والمنشئ", isAdmin: true };
+      state.session = { name: "عزام بن عبدالجبار الشعفولي", role: "المطور والمنشئ", isAdmin: true };
       document.getElementById("loginPin").value = "";
       msgEl.textContent = "";
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -801,12 +799,6 @@
       ["tree", "history", "maker"].forEach(name => document.getElementById("tab-" + name).classList.toggle("hidden", name !== tab));
     }
 
-    function setSection(section) {
-      currentSection = section === "ذكر" ? "ذكر" : "ALL";
-      document.querySelectorAll(".pill").forEach(el => el.classList.toggle("active", el.dataset.section === currentSection));
-      renderTree();
-    }
-
     function toggleNodeById(numId) {
       const set = new Set(state.expandedIds.map(Number));
       const nowExpanded = !set.has(numId);
@@ -820,9 +812,7 @@
         arrow.textContent = nowExpanded ? "▾" : "◂";
         arrow.setAttribute("aria-expanded", String(nowExpanded));
       }
-      if (childrenBox) {
-        childrenBox.classList.toggle("collapsed", !nowExpanded);
-      }
+      if (childrenBox) childrenBox.classList.toggle("collapsed", !nowExpanded);
     }
 
     function setAllExpanded(expand) {
@@ -835,7 +825,7 @@
       if (!isAdmin()) return;
       const member = state.members.find(m => m.id === id);
       if (!member) return;
-      const siblings = state.members.filter(m => m.parentId === member.parentId && m.gender !== "أنثى");
+      const siblings = state.members.filter(m => m.parentId === member.parentId);
       const pos = siblings.findIndex(m => m.id === id);
       if (pos <= 0) return;
       pushUndoSnapshot(`نقل ${member.name} للأعلى`);
@@ -844,6 +834,7 @@
       const idxB = state.members.findIndex(m => m.id === prevSibling.id);
       [state.members[idxA], state.members[idxB]] = [state.members[idxB], state.members[idxA]];
       saveState();
+      renderStats();
       renderTree();
     }
 
@@ -854,12 +845,7 @@
       document.getElementById("modalName").textContent = m.name;
       document.getElementById("modalTitleBadge").textContent = m.nickname ? `اللقب: ${m.nickname}` : "بطاقة تعريف فرد";
       document.getElementById("modalNickname").textContent = m.nickname || "—";
-      document.getElementById("modalGender").textContent = "قسم الرجال";
-      document.getElementById("modalBranch").textContent = m.branch || "الشعافيل";
-      const statusEl = document.getElementById("modalStatus");
-      const statusText = normalizeStatus(m.status);
-      statusEl.textContent = statusText;
-      statusEl.className = "info-value " + (statusText === "رحمهم الله" ? "status-deceased" : "status-alive");
+      document.getElementById("modalBranch").textContent = m.branch || "آل عامر";
       document.getElementById("modalBirthYear").textContent = m.birthYear || "غير مسجلة";
       document.getElementById("modalBirthPlace").textContent = m.birthPlace ? `انولد بـ ${m.birthPlace}` : "غير مسجل";
       document.getElementById("modalBio").textContent = m.bio || "لا توجد نبذة مسجلة.";
@@ -877,9 +863,7 @@
         if (!m) return;
         document.getElementById("editName").value = m.name || "";
         document.getElementById("editNickname").value = m.nickname || "";
-        document.getElementById("editGender").value = "ذكر";
-        document.getElementById("editBranch").value = m.branch || "الشعافيل";
-        document.getElementById("editStatus").value = normalizeStatus(m.status);
+        document.getElementById("editBranch").value = m.branch || "آل عامر";
         document.getElementById("editBirthYear").value = m.birthYear || "";
         document.getElementById("editBirthPlace").value = m.birthPlace || "";
         document.getElementById("editBio").value = m.bio || "";
@@ -894,9 +878,7 @@
       pushUndoSnapshot(`تعديل بيانات ${m.name}`);
       m.name = document.getElementById("editName").value.trim() || m.name;
       m.nickname = document.getElementById("editNickname").value.trim();
-      m.gender = "ذكر";
-      m.branch = document.getElementById("editBranch").value.trim() || "الشعافيل";
-      m.status = normalizeStatus(document.getElementById("editStatus").value);
+      m.branch = document.getElementById("editBranch").value.trim() || "آل عامر";
       m.birthYear = document.getElementById("editBirthYear").value.trim();
       m.birthPlace = document.getElementById("editBirthPlace").value.trim();
       m.bio = document.getElementById("editBio").value.trim();
@@ -930,7 +912,7 @@
       pushUndoSnapshot(`إضافة جذر ${name.trim()}`);
       const branch = document.getElementById("branchFilter").value;
       const id = Date.now();
-      state.members.push({ id, parentId: null, name: name.trim(), nickname: "", gender: "ذكر", branch: branch === "ALL" ? "الشعافيل" : branch, status: "حي", birthYear: "", birthPlace: "", bio: "" });
+      state.members.push({ id, parentId: null, name: name.trim(), nickname: "", branch: branch === "ALL" ? "آل عامر" : branch, birthYear: "", birthPlace: "", bio: "" });
       state.expandedIds.push(id);
       saveState(); renderStats(); renderTree();
     }
@@ -941,7 +923,7 @@
       if (!name) return;
       pushUndoSnapshot(`إضافة ${name.trim()}`);
       const parent = state.members.find(m => m.id === parentId);
-      state.members.push({ id: Date.now(), parentId, name: name.trim(), nickname: "", gender: "ذكر", branch: parent ? parent.branch : "الشعافيل", status: "حي", birthYear: "", birthPlace: "", bio: "" });
+      state.members.push({ id: Date.now(), parentId, name: name.trim(), nickname: "", branch: parent ? parent.branch : "آل عامر", birthYear: "", birthPlace: "", bio: "" });
       if (!state.expandedIds.map(Number).includes(Number(parentId))) state.expandedIds.push(Number(parentId));
       saveState(); renderStats(); renderTree();
     }
@@ -972,24 +954,21 @@
     }
 
     function matchesFilters(member, q, branch) {
-      if (member.gender === "أنثى") return false;
       const matchText = !q || member.name.toLowerCase().includes(q) || (member.nickname || "").toLowerCase().includes(q) || (member.branch || "").toLowerCase().includes(q) || (member.birthPlace || "").toLowerCase().includes(q);
-      return matchText && (branch === "ALL" || member.branch === branch) && (currentSection === "ALL" || member.gender === currentSection);
+      return matchText && (branch === "ALL" || member.branch === branch);
     }
 
     function hasMatchingDescendant(memberId, q, branch) {
-      return state.members.filter(m => m.parentId === memberId && m.gender !== "أنثى").some(c => matchesFilters(c, q, branch) || hasMatchingDescendant(c.id, q, branch));
+      return state.members.filter(m => m.parentId === memberId).some(c => matchesFilters(c, q, branch) || hasMatchingDescendant(c.id, q, branch));
     }
 
     function renderNode(member, q, branch) {
-      const allChildren = state.members.filter(m => m.parentId === member.id && m.gender !== "أنثى");
+      const allChildren = state.members.filter(m => m.parentId === member.id);
       const visibleChildren = allChildren.filter(c => matchesFilters(c, q, branch) || hasMatchingDescendant(c.id, q, branch));
       const hasChildren = visibleChildren.length > 0;
       const isExpanded = Boolean(q) || state.expandedIds.map(Number).includes(Number(member.id));
-      const siblings = state.members.filter(m => m.parentId === member.parentId && m.gender !== "أنثى");
+      const siblings = state.members.filter(m => m.parentId === member.parentId);
       const canMoveUp = isAdmin() && siblings.findIndex(m => m.id === member.id) > 0;
-      const status = normalizeStatus(member.status);
-      const statusClass = status === "رحمهم الله" ? "status-deceased" : "status-alive";
 
       const childrenHtml = hasChildren
         ? `<div class="tree-children ${isExpanded ? "" : "collapsed"}" data-parent="${member.id}">${visibleChildren.map(c => renderNode(c, q, branch)).join("")}</div>`
@@ -1004,10 +983,8 @@
                 : `<span class="toggle-spacer"></span>`
               }
               <button type="button" class="member-name-btn" onclick="openMemberModal(${member.id})">${member.name}</button>
-              <span class="badge">رجال</span>
               ${member.nickname ? `<span class="badge">${member.nickname}</span>` : ""}
-              <span class="badge">${member.branch || "الشعافيل"}</span>
-              <span class="badge ${statusClass}">${status}</span>
+              <span class="badge">${member.branch || "آل عامر"}</span>
               ${member.birthPlace ? `<span class="sub">انولد بـ ${member.birthPlace}</span>` : ""}
               ${member.birthYear ? `<span class="sub">مواليد: ${member.birthYear}</span>` : ""}
             </div>
@@ -1029,7 +1006,14 @@
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const branch = document.getElementById("branchFilter").value;
       const container = document.getElementById("treeContainer");
-      const roots = state.members.filter(m => m.parentId === null && m.gender !== "أنثى");
+
+      if (branch === "آل مبارك" && !q) {
+        const mubarakCount = state.members.filter(m => (m.branch || "").trim() === "آل مبارك").length;
+        container.innerHTML = `<p class="sub">فرع آل مبارك قيد الإنشاء — العدد الحالي: ${mubarakCount}.</p>`;
+        return;
+      }
+
+      const roots = state.members.filter(m => m.parentId === null);
       const visibleRoots = roots.filter(r => matchesFilters(r, q, branch) || hasMatchingDescendant(r.id, q, branch));
       container.innerHTML = visibleRoots.length ? visibleRoots.map(r => renderNode(r, q, branch)).join("") : `<p class="sub">لا توجد نتائج مطابقة في شجرة الشعافيل.</p>`;
     }
